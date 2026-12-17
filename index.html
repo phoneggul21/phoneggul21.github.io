@@ -98,7 +98,17 @@ ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;lef
 ol.steps b{color:#fff;font-weight:700}
 ol.steps .em{color:var(--accent);font-weight:700}
 
-.foot{margin-top:22px;text-align:center;font-size:11.5px;color:#6b7f99;letter-spacing:.01em}
+.foot{margin-top:22px;text-align:center;font-size:12px;color:#7f95b0;letter-spacing:.01em}
+.foot a{color:#7dd8ff;text-decoration:none;font-weight:700}
+.foot a:hover{text-decoration:underline}
+.inapp-banner{
+  display:none;margin-top:14px;padding:12px 14px;border-radius:14px;
+  background:rgba(250,204,21,.11);border:1px solid rgba(250,204,21,.38);
+  color:#fef08a;font-size:12.5px;font-weight:600;line-height:1.5;letter-spacing:-.01em;
+  gap:9px;align-items:flex-start;
+}
+.inapp-banner.show{display:flex}
+.inapp-banner b{color:#fff}
 .toast{
   position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,26px);
   max-width:min(440px,calc(100vw - 28px));width:max-content;
@@ -116,6 +126,11 @@ ol.steps .em{color:var(--accent);font-weight:700}
   <div class="brand">📱 폰꿀팁 · 사파리 확장 코드 모음</div>
   <h1>보고 온 영상의 <span class="hl">코드를 바로 복사</span>하세요</h1>
   <p class="sub">원하는 기능 아래 복사 버튼만 누르면 바로 클립보드에 담겨요</p>
+
+  <div class="inapp-banner" id="inapp-banner" role="note">
+    <span>🧭</span>
+    <span>유튜브 앱 안에서 열렸다면, 아래 버튼으로 <b>코드 복사 후 오른쪽 아래 [나침반 아이콘]</b>을 눌러 사파리로 열어 주세요!</span>
+  </div>
 
   <section class="ep-card" id="card-3">
     <div class="ep-head">
@@ -156,7 +171,7 @@ ol.steps .em{color:var(--accent);font-weight:700}
     </ol>
   </div>
 
-  <div class="foot">youtube.com/@phoneggul21</div>
+  <div class="foot"><a href="https://www.youtube.com/@phoneggul21" target="_blank" rel="noopener">youtube.com/@phoneggul21</a></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -444,6 +459,13 @@ ol.steps .em{color:var(--accent);font-weight:700}
       }
     });
   });
+
+  var ua = navigator.userAgent || '';
+  var isInApp = /YouTube|KAKAOTALK|Instagram|FBAN|FBAV|Line|NAVER/i.test(ua) || (/iPhone|iPad|iPod/i.test(ua) && !/Safari\//i.test(ua));
+  if (isInApp) {
+    var banner = document.getElementById('inapp-banner');
+    if (banner) banner.classList.add('show');
+  }
 
   var targetEp = null;
   if (location.hash === '#3' || location.search.indexOf('ep=3') !== -1) targetEp = '3';
