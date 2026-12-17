@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0f17">
 <meta name="format-detection" content="telephone=no">
-<title>사파리 오른손 뒤로가기 (버튼 + 스와이프) · 폰꿀팁</title>
-<meta name="description" content="한 손으로 버튼 톡 &amp; 오른쪽 끝 스와이프로 바로 뒤로가기 — 사파리 확장 코드 한 번에 복사하기">
+<title>폰꿀팁 · 사파리 확장 코드 1초 복사</title>
+<meta name="description" content="아이폰 사파리 꿀기능 확장 프로그램 코드 한 번에 복사하기">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -33,6 +33,19 @@ body{
   font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#bfe6fb;
   background:var(--accent-dim); border:1px solid rgba(56,189,248,.34);
   padding:6px 11px;border-radius:999px;
+}
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;
+  padding:5px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);
+}
+.tab{
+  -webkit-appearance:none;appearance:none;border:0;background:transparent;color:var(--muted);
+  font-family:inherit;font-size:13px;font-weight:700;padding:10px 8px;border-radius:10px;
+  cursor:pointer;transition:background .18s,color .18s;touch-action:manipulation;
+}
+.tab.active{
+  background:rgba(56,189,248,.18);color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(56,189,248,.4);
 }
 h1{margin:16px 0 0;font-size:25px;line-height:1.32;letter-spacing:-.02em;font-weight:800}
 h1 .hl{color:var(--accent)}
@@ -95,16 +108,20 @@ code{display:block;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Co
 .sticky .btn{max-width:448px;margin:0 auto;min-height:54px;font-size:16px}
 .sticky.show + .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
-
-  .hero{margin-top:18px}
+.hero{margin-top:18px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="brand">📱 폰꿀팁 · 사파리 확장 </div>
+  <div class="brand">📱 폰꿀팁 · 사파리 확장</div>
 
-  <h1>사파리 <span class="hl">오른손 뒤로가기</span><br>(버튼 + 스와이프)</h1>
-  <p class="sub">한 손으로 버튼 톡 &amp; 오른쪽 끝 스와이프로 바로 뒤로가기</p>
+  <div class="tabs" role="tablist">
+    <button class="tab active" type="button" data-ep="3">✨ 3탄 스크롤 막대</button>
+    <button class="tab" type="button" data-ep="2">👆 2탄 뒤로가기</button>
+  </div>
+
+  <h1 id="ep-title">사파리 상단 <span class="hl">네온 스크롤 막대</span></h1>
+  <p class="sub" id="ep-sub">긴 글 읽을 때 지금 어디쯤인지 1초 만에 한눈에 확인하기</p>
 
   <div class="card hero">
     <button class="btn" id="cta" type="button" aria-label="📋 코드 한 번에 복사하기">
@@ -120,159 +137,102 @@ code{display:block;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Co
       <li>맨 아래 입력창에 복사한 코드 <b>붙여넣기</b> → <b>전송</b> → <span class="em">생성</span></li>
       <li>상단 제목 → 권한 2개 <b>허용</b> → <b>사용해 보기</b> → <b>체크(✓)</b></li>
     </ol>
-    <div class="tipbox">💡 버튼은 화면 <b>오른쪽 중간</b>에 떠 있고, 오른쪽 끝에서 왼쪽으로 <b>살짝 밀어도</b> 뒤로가요.</div>
+    <div class="tipbox" id="ep-tip">💡 페이지 맨 위 다이나믹 아일랜드 바로 아래에 네온 빛줄기로 진행률이 표시돼요.</div>
   </div>
 
   <details id="codebox">
     <summary>코드 직접 보기 / 수동으로 복사하기 <span class="chev">▼</span></summary>
-    <pre><code id="code-view">(function () {
-  if (window.top !== window.self || window.__pickleBackAll) return;
-  window.__pickleBackAll = true;
-
-  var GLOW = 'rgba(56,189,248,0.95)';
-  var GLOW_BOX = 'inset 0 1px 1px rgba(255,255,255,0.5), 0 0 18px rgba(56,189,248,0.75)';
-  var OFF_BOX = 'inset 0 1px 1px rgba(255,255,255,0.45), 0 8px 24px rgba(0,0,0,0.38)';
-  var OFF_BG = 'linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02))';
-  var ON_BG = 'linear-gradient(145deg, rgba(56,189,248,0.38), rgba(56,189,248,0.1))';
-  var SVG = '&lt;svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M15 18l-6-6 6-6"/&gt;&lt;/svg&gt;';
-
-  var st = document.createElement('style');
-  st.textContent = '.pk-nosel{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;}';
-  (document.head || document.documentElement).appendChild(st);
-
-  var btn = document.createElement('div');
-  btn.className = 'pk-nosel';
-  btn.setAttribute('data-pk-keep', '1');
-  btn.innerHTML = SVG;
-  Object.assign(btn.style, {
-    position: 'fixed', zIndex: '2147483647', width: '44px', height: '44px', borderRadius: '50%',
-    right: '8px', top: '390px', background: OFF_BG,
-    backdropFilter: 'blur(8px) saturate(140%)', webkitBackdropFilter: 'blur(8px) saturate(140%)',
-    border: '1px solid rgba(255,255,255,0.32)', boxShadow: OFF_BOX,
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    transition: 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s, background 0.2s'
-  });
-
-  var pill = document.createElement('div');
-  pill.className = 'pk-nosel';
-  pill.setAttribute('data-pk-keep', '1');
-  pill.innerHTML = SVG;
-  Object.assign(pill.style, {
-    position: 'fixed', zIndex: '2147483647', right: '10px', top: '50%',
-    height: '36px', padding: '0 10px', borderRadius: '999px',
-    background: OFF_BG, pointerEvents: 'none', opacity: '0',
-    backdropFilter: 'blur(10px) saturate(140%)', webkitBackdropFilter: 'blur(10px) saturate(140%)',
-    border: '1px solid rgba(255,255,255,0.32)', boxShadow: OFF_BOX,
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    transition: 'opacity 0.15s, border-color 0.15s, box-shadow 0.15s, background 0.15s'
-  });
-
-  btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-
-  var going = false;
-  function styleGlow(el, on) {
-    el.style.borderColor = on ? GLOW : 'rgba(255,255,255,0.32)';
-    el.style.boxShadow = on ? GLOW_BOX : OFF_BOX;
-    el.style.background = on ? ON_BG : OFF_BG;
-  }
-  function hidePill() {
-    pill.style.opacity = '0';
-    pill.style.transform = 'translateX(0)';
-    styleGlow(pill, false);
-  }
-  function goBack(fromGesture) {
-    if (going) return;
-    going = true;
-    styleGlow(fromGesture ? pill : btn, true);
-    setTimeout(function () {
-      history.back();
-      setTimeout(function () {
-        going = false;
-        styleGlow(btn, false);
-        hidePill();
-      }, 450);
-    }, 200);
-  }
-  window.addEventListener('pageshow', function () {
-    going = false;
-    styleGlow(btn, false);
-    hidePill();
-  });
-
-  btn.addEventListener('touchstart', function (e) {
-    e.preventDefault();
-    if (window.getSelection) window.getSelection().removeAllRanges();
-  }, { passive: false });
-
-  btn.addEventListener('touchend', function (e) {
-    e.preventDefault();
-    goBack(false);
-  }, { passive: false });
-
-  btn.addEventListener('touchcancel', function () {
-    going = false; styleGlow(btn, false);
-  });
-
-  var gX = 0, gY = 0, gActive = false;
-  document.addEventListener('touchstart', function (e) {
-    if (e.target === btn || btn.contains(e.target) || e.touches.length !== 1) { gActive = false; return; }
-    var t = e.touches[0];
-    if (t.clientX &gt;= window.innerWidth - 36) {
-      gActive = true; gX = t.clientX; gY = t.clientY;
-      pill.style.top = Math.min(Math.max(40, gY - 18), window.innerHeight - 60) + 'px';
-    } else {
-      gActive = false;
-    }
-  }, { passive: true });
-
-  document.addEventListener('touchmove', function (e) {
-    if (!gActive || !e.touches.length) return;
-    var t = e.touches[0], dx = t.clientX - gX, dy = Math.abs(t.clientY - gY);
-    if (dy &gt; 55) { gActive = false; hidePill(); return; }
-    if (dx &lt; -10) {
-      pill.style.opacity = '1';
-      pill.style.transform = 'translateX(' + Math.max(-28, dx * 0.45) + 'px)';
-      styleGlow(pill, dx &lt;= -55);
-    } else {
-      hidePill();
-    }
-  }, { passive: true });
-
-  document.addEventListener('touchend', function (e) {
-    if (!gActive || !e.changedTouches.length) return;
-    gActive = false;
-    var t = e.changedTouches[0], dx = t.clientX - gX, dy = Math.abs(t.clientY - gY);
-    if (dx &lt;= -55 &amp;&amp; dy &lt; 45) goBack(true);
-    else hidePill();
-  }, { passive: true });
-
-  document.addEventListener('touchcancel', function () {
-    gActive = false; hidePill();
-  }, { passive: true });
-
-  function mount() {
-    if (document.body) {
-      if (!document.body.contains(btn)) document.body.appendChild(btn);
-      if (!document.body.contains(pill)) document.body.appendChild(pill);
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true }); else mount();
-})();
-</code></pre>
+    <pre><code id="code-view"></code></pre>
   </details>
 
-  <p class="foot">폰꿀팁</p>
+  <div class="foot">youtube.com/@phoneggul21</div>
 </div>
 
-<div class="sticky">
-  <button class="btn" id="cta-sticky" type="button" aria-label="📋 코드 한 번에 복사하기">
+<div class="sticky" aria-hidden="true">
+  <button class="btn" id="cta-sticky" type="button">
     <span class="lbl">📋 코드 한 번에 복사하기</span>
   </button>
 </div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="text/plain" id="code-src">(function () {
+<script type="text/plain" id="src-3">
+(() => {
+  if (window.top !== window.self || window.__pickleScrollBar) return;
+  window.__pickleScrollBar = true;
+
+  const track = document.createElement('div');
+  Object.assign(track.style, {
+    position: 'fixed', top: '0', left: '0', width: '100%', height: '3.5px',
+    zIndex: '2147483647', pointerEvents: 'none', opacity: '0',
+    background: 'rgba(255, 255, 255, 0.08)',
+    clipPath: 'inset(-12px 0 -12px 0)',
+    webkitClipPath: 'inset(-12px 0 -12px 0)',
+    transition: 'opacity 0.2s ease'
+  });
+
+  const fill = document.createElement('div');
+  Object.assign(fill.style, {
+    position: 'relative', width: '100%', height: '100%',
+    borderRadius: '0 999px 999px 0',
+    background: 'linear-gradient(90deg, #38bdf8, #818cf8, #e879f9)',
+    boxShadow: '0 0 10px rgba(129, 140, 248, 0.7)',
+    transform: 'translate3d(-100%, 0, 0)',
+    willChange: 'transform'
+  });
+
+  const spark = document.createElement('div');
+  Object.assign(spark.style, {
+    position: 'absolute', right: '-3px', top: '50%', transform: 'translateY(-50%)',
+    width: '7px', height: '7px', borderRadius: '50%',
+    background: '#fff',
+    boxShadow: '0 0 8px 2px rgba(255,255,255,0.9), 0 0 14px 3px rgba(56,189,248,0.85)'
+  });
+
+  fill.appendChild(spark);
+  track.appendChild(fill);
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const doc = document.documentElement;
+    const body = document.body;
+    const scrollHeight = Math.max(doc.scrollHeight, body ? body.scrollHeight : 0);
+    const maxScroll = scrollHeight - window.innerHeight;
+    if (maxScroll <= 40) {
+      track.style.opacity = '0';
+      return;
+    }
+    const y = window.scrollY || doc.scrollTop || (body ? body.scrollTop : 0);
+    const pct = Math.min(Math.max((y / maxScroll) * 100, 0), 100);
+    track.style.opacity = pct > 0.5 ? '1' : '0';
+    fill.style.transform = `translate3d(${(pct - 100).toFixed(2)}%, 0, 0)`;
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+
+  const mount = () => {
+    const target = document.body || document.documentElement;
+    if (target && !target.contains(track)) target.appendChild(track);
+    update();
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount, { once: true });
+  } else {
+    mount();
+  }
+})();
+</script>
+<script type="text/plain" id="src-2">
+(function () {
   if (window.top !== window.self || window.__pickleBackAll) return;
   window.__pickleBackAll = true;
 
@@ -408,12 +368,57 @@ code{display:block;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Co
 </script>
 <script>
 (function () {
-  var codeEl = document.getElementById('code-src');
+  var EPS = {
+    '3': {
+      title: '사파리 상단 <span class="hl">네온 스크롤 막대</span>',
+      sub: '긴 글 읽을 때 지금 어디쯤인지 1초 만에 한눈에 확인하기',
+      tip: '💡 페이지 맨 위 다이나믹 아일랜드 바로 아래에 네온 빛줄기로 진행률이 표시돼요.',
+      srcId: 'src-3'
+    },
+    '2': {
+      title: '사파리 <span class="hl">오른손 뒤로가기</span><br>(버튼 + 스와이프)',
+      sub: '한 손으로 버튼 톡 &amp; 오른쪽 끝 스와이프로 바로 뒤로가기',
+      tip: '💡 버튼은 화면 <b>오른쪽 중간</b>에 떠 있고, 오른쪽 끝에서 왼쪽으로 <b>살짝 밀어도</b> 뒤로가요.',
+      srcId: 'src-2'
+    }
+  };
+
+  var curEp = '3';
+  var titleEl = document.getElementById('ep-title');
+  var subEl = document.getElementById('ep-sub');
+  var tipEl = document.getElementById('ep-tip');
+  var viewEl = document.getElementById('code-view');
+  var tabBtns = document.querySelectorAll('.tab');
+
+  function codeText() {
+    return document.getElementById(EPS[curEp].srcId).textContent.trim();
+  }
+
+  function renderEp(ep) {
+    curEp = ep;
+    var d = EPS[ep];
+    titleEl.innerHTML = d.title;
+    subEl.innerHTML = d.sub;
+    tipEl.innerHTML = d.tip;
+    viewEl.textContent = codeText();
+    tabBtns.forEach(function (t) {
+      t.classList.toggle('active', t.getAttribute('data-ep') === ep);
+    });
+  }
+
+  tabBtns.forEach(function (t) {
+    t.addEventListener('click', function () { renderEp(t.getAttribute('data-ep')); });
+  });
+
+  if (location.hash === '#2' || location.search.indexOf('ep=2') !== -1) {
+    renderEp('2');
+  } else {
+    renderEp('3');
+  }
+
   var btns = [document.getElementById('cta'), document.getElementById('cta-sticky')];
   var toast = document.getElementById('toast');
   var timer = null;
-
-  function codeText() { return codeEl.textContent; }
 
   function markDone() {
     btns.forEach(function (b) { if (b) { b.classList.add('done'); b.querySelector('.lbl').textContent = '✅ 복사 완료!'; } });
@@ -455,9 +460,7 @@ code{display:block;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Co
   }
 
   function copyIt() {
-    // 1) 동기 fallback 먼저 (iOS 사파리에서 제스처 안에서 확실히 동작)
     if (legacyCopy()) { markDone(); return; }
-    // 2) 최신 클립보드 API
     var text = codeText();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(markDone, manual);
