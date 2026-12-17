@@ -10,8 +10,8 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
-  --bg:#0b0f17; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.07);
-  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+  --bg:#0b0f17; --surface:rgba(255,255,255,.048); --surface-2:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.1); --line-2:rgba(56,189,248,.45);
   --fg:#e9f0fa; --muted:#9bafc8; --accent:#38bdf8; --accent-dim:rgba(56,189,248,.16);
   --ok:#34d399;
 }
@@ -19,7 +19,7 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--fg); color-scheme:dark;
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased; line-height:1.55;
+  -webkit-font-smoothing:antialiased; line-height:1.52;
   word-break:keep-all; overflow-wrap:break-word;
   background-image:
     radial-gradient(720px 420px at 84% -8%, rgba(56,189,248,.16), transparent 62%),
@@ -27,68 +27,80 @@ body{
   background-repeat:no-repeat;
   min-height:100vh;
 }
-.wrap{max-width:480px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+.wrap{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom))}
 .brand{
   display:inline-flex;align-items:center;gap:7px;
   font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#bfe6fb;
   background:var(--accent-dim); border:1px solid rgba(56,189,248,.34);
-  padding:6px 11px;border-radius:999px;
+  padding:5px 11px;border-radius:999px;
 }
-.tabs{
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;
-  padding:5px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);
-}
-.tab{
-  -webkit-appearance:none;appearance:none;border:0;background:transparent;color:var(--muted);
-  font-family:inherit;font-size:13px;font-weight:700;padding:10px 8px;border-radius:10px;
-  cursor:pointer;transition:background .18s,color .18s;touch-action:manipulation;
-}
-.tab.active{
-  background:rgba(56,189,248,.18);color:#fff;
-  box-shadow:inset 0 0 0 1px rgba(56,189,248,.4);
-}
-h1{margin:16px 0 0;font-size:25px;line-height:1.32;letter-spacing:-.02em;font-weight:800}
+h1{margin:14px 0 0;font-size:23px;line-height:1.32;letter-spacing:-.02em;font-weight:800}
 h1 .hl{color:var(--accent)}
-.sub{margin:9px 0 0;font-size:14px;color:var(--muted);letter-spacing:-.01em}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px;
-  box-shadow:0 12px 34px rgba(0,0,0,.3); backdrop-filter:blur(14px) saturate(130%); -webkit-backdrop-filter:blur(14px) saturate(130%)}
-.card h2{margin:0 0 12px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
-.card h2 .n{font-size:11px;color:var(--accent);border:1px solid rgba(56,189,248,.4);border-radius:999px;padding:2px 8px;font-weight:700}
+.sub{margin:7px 0 0;font-size:13.5px;color:var(--muted);letter-spacing:-.01em}
+
+.ep-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;
+  box-shadow:0 12px 32px rgba(0,0,0,.28); backdrop-filter:blur(14px) saturate(130%); -webkit-backdrop-filter:blur(14px) saturate(130%);
+  transition:border-color .2s, box-shadow .2s;
+}
+.ep-card.highlight{
+  border-color:var(--line-2);
+  box-shadow:0 12px 32px rgba(56,189,248,.16);
+}
+.ep-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ep-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11.5px;font-weight:800;letter-spacing:.01em;
+  color:#04131d;background:linear-gradient(180deg,#8fe0ff,#38bdf8);
+  padding:3px 9px;border-radius:999px;
+}
+.ep-badge.ep2{color:#dbeafe;background:rgba(129,140,248,.24);border:1px solid rgba(129,140,248,.45)}
+.ep-title{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.3}
+.ep-desc{margin:5px 0 13px;font-size:13px;color:var(--muted);letter-spacing:-.01em}
+
 .btn{
   -webkit-appearance:none;appearance:none;border:0;width:100%;cursor:pointer;
-  font-family:inherit;font-size:17px;font-weight:800;letter-spacing:-.01em;
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  min-height:60px;padding:16px 18px;border-radius:16px;color:#04131d;
+  font-family:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:54px;padding:14px 16px;border-radius:14px;color:#04131d;
   background:linear-gradient(180deg,#7dd8ff,#38bdf8 62%,#1ea4e0);
-  box-shadow:0 10px 26px rgba(56,189,248,.34), inset 0 1px 0 rgba(255,255,255,.55);
-  transition:transform .14s cubic-bezier(.22,1,.36,1), box-shadow .2s, filter .2s;
+  box-shadow:0 8px 22px rgba(56,189,248,.3), inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .14s cubic-bezier(.22,1,.36,1), box-shadow .2s;
   touch-action:manipulation; -webkit-tap-highlight-color:transparent;
 }
-.btn:active{transform:scale(.975);box-shadow:0 4px 14px rgba(56,189,248,.3)}
-.btn.done{background:linear-gradient(180deg,#6ff0c2,#34d399 62%,#12b981);color:#03241a;box-shadow:0 10px 26px rgba(52,211,153,.36), inset 0 1px 0 rgba(255,255,255,.5)}
-.hint{margin:10px 2px 0;font-size:12px;color:#93a7bf;text-align:center;letter-spacing:-.01em}
+.btn:active{transform:scale(.975);box-shadow:0 4px 12px rgba(56,189,248,.28)}
+.btn.done{background:linear-gradient(180deg,#6ff0c2,#34d399 62%,#12b981);color:#03241a;box-shadow:0 8px 22px rgba(52,211,153,.34), inset 0 1px 0 rgba(255,255,255,.5)}
+
+details.codebox{margin-top:11px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(0,0,0,.22);overflow:hidden}
+details.codebox summary{
+  list-style:none;cursor:pointer;padding:10px 13px;font-size:12.5px;font-weight:700;color:#b4c7de;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;letter-spacing:-.01em;
+}
+details.codebox summary::-webkit-details-marker{display:none}
+details.codebox summary .chev{transition:transform .2s;color:#7f93ae;font-size:11px}
+details.codebox[open] summary .chev{transform:rotate(180deg)}
+pre{margin:0;padding:0 0 4px;overflow:auto;max-height:42vh;-webkit-overflow-scrolling:touch;
+  border-top:1px solid var(--line);background:rgba(0,0,0,.38)}
+code{display:block;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11px;line-height:1.58;color:#a9c7e4;white-space:pre;tab-size:2}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px;
+  box-shadow:0 12px 32px rgba(0,0,0,.26); backdrop-filter:blur(14px) saturate(130%); -webkit-backdrop-filter:blur(14px) saturate(130%)}
+.card h2{margin:0 0 12px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.card h2 .n{font-size:11px;color:var(--accent);border:1px solid rgba(56,189,248,.4);border-radius:999px;padding:2px 8px;font-weight:700}
 ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-ol.steps li{position:relative;padding:0 0 0 34px;margin:0 0 15px;font-size:14px;color:#d3e0f0;letter-spacing:-.01em}
+ol.steps li{position:relative;padding:0 0 0 32px;margin:0 0 12px;font-size:13.5px;color:#d3e0f0;letter-spacing:-.01em}
 ol.steps li:last-child{margin-bottom:0}
 ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;
-  width:23px;height:23px;border-radius:8px;display:flex;align-items:center;justify-content:center;
-  font-size:12px;font-weight:800;color:#0b1a26;background:linear-gradient(180deg,#8fe0ff,#38bdf8);
-  box-shadow:0 2px 8px rgba(56,189,248,.32)}
+  width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:800;color:#0b1a26;background:linear-gradient(180deg,#8fe0ff,#38bdf8);
+  box-shadow:0 2px 8px rgba(56,189,248,.3)}
 ol.steps b{color:#fff;font-weight:700}
 ol.steps .em{color:var(--accent);font-weight:700}
-details{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);overflow:hidden}
-summary{list-style:none;cursor:pointer;padding:15px 16px;font-size:14px;font-weight:700;color:#cfe0f2;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;letter-spacing:-.01em}
-summary::-webkit-details-marker{display:none}
-summary .chev{transition:transform .2s;color:#7f93ae;font-size:12px}
-details[open] summary .chev{transform:rotate(180deg)}
-pre{margin:0;padding:0 0 4px;overflow:auto;max-height:52vh;-webkit-overflow-scrolling:touch;
-  border-top:1px solid var(--line);background:rgba(0,0,0,.34)}
-code{display:block;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:11px;line-height:1.62;color:#a9c7e4;white-space:pre;tab-size:2}
-.foot{margin-top:26px;text-align:center;font-size:11.5px;color:#6b7f99;letter-spacing:.01em}
+
+.foot{margin-top:22px;text-align:center;font-size:11.5px;color:#6b7f99;letter-spacing:.01em}
 .toast{
-  position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,26px);
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,26px);
   max-width:min(440px,calc(100vw - 28px));width:max-content;
   padding:13px 17px;border-radius:14px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;
   color:#06231a;background:linear-gradient(180deg,#8df7cd,#34d399);
@@ -96,63 +108,57 @@ code{display:block;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Co
   transition:opacity .22s, transform .22s cubic-bezier(.22,1,.36,1);text-align:center;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.tipbox{margin-top:12px;font-size:12.5px;color:#93a7bf;letter-spacing:-.01em;line-height:1.6}
-.tipbox b{color:#c9dcee}
-.sticky{
-  position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg,rgba(11,15,23,0),rgba(11,15,23,.92) 34%,rgba(11,15,23,.98));
-  transform:translateY(120%);transition:transform .26s cubic-bezier(.22,1,.36,1);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;
-}
-.sticky.show{transform:translateY(0);pointer-events:auto}
-.sticky .btn{max-width:448px;margin:0 auto;min-height:54px;font-size:16px}
-.sticky.show + .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
-.hero{margin-top:18px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="brand">📱 폰꿀팁 · 사파리 확장</div>
+  <div class="brand">📱 폰꿀팁 · 사파리 확장 코드 모음</div>
+  <h1>보고 온 영상의 <span class="hl">코드를 바로 복사</span>하세요</h1>
+  <p class="sub">원하는 기능 아래 복사 버튼만 누르면 바로 클립보드에 담겨요</p>
 
-  <div class="tabs" role="tablist">
-    <button class="tab active" type="button" data-ep="2">👆 2탄 뒤로가기</button>
-    <button class="tab" type="button" data-ep="3">✨ 3탄 스크롤 막대</button>
-  </div>
-
-  <h1 id="ep-title">사파리 상단 <span class="hl">네온 스크롤 막대</span></h1>
-  <p class="sub" id="ep-sub">긴 글 읽을 때 지금 어디쯤인지 1초 만에 한눈에 확인하기</p>
-
-  <div class="card hero">
-    <button class="btn" id="cta" type="button" aria-label="📋 코드 한 번에 복사하기">
-      <span class="lbl">📋 코드 한 번에 복사하기</span>
+  <section class="ep-card" id="card-2">
+    <div class="ep-head">
+      <span class="ep-badge ep2">👆 2탄</span>
+    </div>
+    <h2 class="ep-title">사파리 오른손 뒤로가기 (버튼 + 스와이프)</h2>
+    <p class="ep-desc">화면 오른쪽 중간 버튼 톡 &amp; 오른쪽 끝 왼쪽 스와이프로 바로 뒤로가기</p>
+    <button class="btn copy-btn" type="button" data-ep="2" data-label="👆 2탄 코드 복사하기">
+      <span class="lbl">📋 2탄 코드 복사하기</span>
     </button>
-    <p class="hint">누르면 확장 프로그램에 붙여넣을 코드가 클립보드에 담겨요</p>
-  </div>
+    <details class="codebox" id="box-2">
+      <summary>2탄 코드 직접 보기 / 수동 복사 <span class="chev">▼</span></summary>
+      <pre><code id="view-2"></code></pre>
+    </details>
+  </section>
+
+  <section class="ep-card" id="card-3">
+    <div class="ep-head">
+      <span class="ep-badge">✨ 3탄</span>
+    </div>
+    <h2 class="ep-title">사파리 상단 네온 스크롤 막대</h2>
+    <p class="ep-desc">긴 글 읽을 때 다이나믹 아일랜드 아래 네온 빛줄기로 진행률 1초 확인</p>
+    <button class="btn copy-btn" type="button" data-ep="3" data-label="✨ 3탄 코드 복사하기">
+      <span class="lbl">📋 3탄 코드 복사하기</span>
+    </button>
+    <details class="codebox" id="box-3">
+      <summary>3탄 코드 직접 보기 / 수동 복사 <span class="chev">▼</span></summary>
+      <pre><code id="view-3"></code></pre>
+    </details>
+  </section>
 
   <div class="card">
-    <h2><span class="n">STEP</span> 이렇게 쓰면 돼요</h2>
+    <h2><span class="n">STEP</span> 이렇게 쓰면 돼요 (공통)</h2>
     <ol class="steps">
       <li>사파리 주소창 왼쪽 <b>퍼즐 아이콘</b> → <b>확장 프로그램 설명</b></li>
       <li>맨 아래 입력창에 복사한 코드 <b>붙여넣기</b> → <b>전송</b> → <span class="em">생성</span></li>
       <li>상단 제목 → 권한 2개 <b>허용</b> → <b>사용해 보기</b> → <b>체크(✓)</b></li>
     </ol>
-    <div class="tipbox" id="ep-tip">💡 페이지 맨 위 다이나믹 아일랜드 바로 아래에 네온 빛줄기로 진행률이 표시돼요.</div>
   </div>
-
-  <details id="codebox">
-    <summary>코드 직접 보기 / 수동으로 복사하기 <span class="chev">▼</span></summary>
-    <pre><code id="code-view"></code></pre>
-  </details>
 
   <div class="foot">youtube.com/@phoneggul21</div>
 </div>
 
-<div class="sticky" aria-hidden="true">
-  <button class="btn" id="cta-sticky" type="button">
-    <span class="lbl">📋 코드 한 번에 복사하기</span>
-  </button>
-</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="text/plain" id="src-3">
@@ -368,82 +374,46 @@ code{display:block;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Co
 </script>
 <script>
 (function () {
-  var EPS = {
-    '3': {
-      title: '사파리 상단 <span class="hl">네온 스크롤 막대</span>',
-      sub: '긴 글 읽을 때 지금 어디쯤인지 1초 만에 한눈에 확인하기',
-      tip: '💡 페이지 맨 위 다이나믹 아일랜드 바로 아래에 네온 빛줄기로 진행률이 표시돼요.',
-      srcId: 'src-3'
-    },
-    '2': {
-      title: '사파리 <span class="hl">오른손 뒤로가기</span><br>(버튼 + 스와이프)',
-      sub: '한 손으로 버튼 톡 &amp; 오른쪽 끝 스와이프로 바로 뒤로가기',
-      tip: '💡 버튼은 화면 <b>오른쪽 중간</b>에 떠 있고, 오른쪽 끝에서 왼쪽으로 <b>살짝 밀어도</b> 뒤로가요.',
-      srcId: 'src-2'
-    }
-  };
-
-  var curEp = '2';
-  var titleEl = document.getElementById('ep-title');
-  var subEl = document.getElementById('ep-sub');
-  var tipEl = document.getElementById('ep-tip');
-  var viewEl = document.getElementById('code-view');
-  var tabBtns = document.querySelectorAll('.tab');
-
-  function codeText() {
-    return document.getElementById(EPS[curEp].srcId).textContent.trim();
-  }
-
-  function renderEp(ep) {
-    curEp = ep;
-    var d = EPS[ep];
-    titleEl.innerHTML = d.title;
-    subEl.innerHTML = d.sub;
-    tipEl.innerHTML = d.tip;
-    viewEl.textContent = codeText();
-    tabBtns.forEach(function (t) {
-      t.classList.toggle('active', t.getAttribute('data-ep') === ep);
-    });
-  }
-
-  tabBtns.forEach(function (t) {
-    t.addEventListener('click', function () { renderEp(t.getAttribute('data-ep')); });
+  ['2', '3'].forEach(function (ep) {
+    var src = document.getElementById('src-' + ep);
+    var view = document.getElementById('view-' + ep);
+    if (src && view) view.textContent = src.textContent.trim();
   });
 
-  if (location.hash === '#3' || location.search.indexOf('ep=3') !== -1) {
-    renderEp('3');
-  } else {
-    renderEp('2');
-  }
-
-  var btns = [document.getElementById('cta'), document.getElementById('cta-sticky')];
   var toast = document.getElementById('toast');
   var timer = null;
 
-  function markDone() {
-    btns.forEach(function (b) { if (b) { b.classList.add('done'); b.querySelector('.lbl').textContent = '✅ 복사 완료!'; } });
-    toast.textContent = '✅ 복사 완료! 사파리 확장 프로그램에 붙여넣으세요';
+  function showToast(msg) {
+    toast.textContent = msg;
     toast.classList.add('show');
     clearTimeout(timer);
-    timer = setTimeout(function () {
-      btns.forEach(function (b) { if (b) { b.classList.remove('done'); b.querySelector('.lbl').textContent = '📋 코드 한 번에 복사하기'; } });
-      toast.classList.remove('show');
+    timer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+  }
+
+  function markDone(btn, ep) {
+    var orig = btn.getAttribute('data-label') || ('📋 ' + ep + '탄 코드 복사하기');
+    btn.classList.add('done');
+    btn.querySelector('.lbl').textContent = '✅ ' + ep + '탄 복사 완료!';
+    showToast('✅ ' + ep + '탄 코드 복사 완료! 사파리에 붙여넣으세요');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () {
+      btn.classList.remove('done');
+      btn.querySelector('.lbl').textContent = '📋 ' + ep + '탄 코드 복사하기';
     }, 2500);
   }
 
-  function manual() {
-    var d = document.getElementById('codebox');
-    d.open = true;
-    d.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    toast.textContent = '아래 코드를 길게 눌러 직접 복사해 주세요';
-    toast.classList.add('show');
-    clearTimeout(timer);
-    timer = setTimeout(function () { toast.classList.remove('show'); }, 3200);
+  function manual(ep) {
+    var d = document.getElementById('box-' + ep);
+    if (d) {
+      d.open = true;
+      d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    showToast('아래 코드를 길게 눌러 직접 복사해 주세요');
   }
 
-  function legacyCopy() {
+  function legacyCopy(text) {
     var ta = document.createElement('textarea');
-    ta.value = codeText();
+    ta.value = text;
     ta.setAttribute('readonly', '');
     ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;';
     document.body.appendChild(ta);
@@ -459,24 +429,30 @@ code{display:block;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Co
     return ok;
   }
 
-  function copyIt() {
-    if (legacyCopy()) { markDone(); return; }
-    var text = codeText();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(markDone, manual);
-    } else {
-      manual();
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var ep = btn.getAttribute('data-ep');
+      var src = document.getElementById('src-' + ep);
+      var text = src ? src.textContent.trim() : '';
+      if (!text) return;
+      if (legacyCopy(text)) { markDone(btn, ep); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { markDone(btn, ep); }, function () { manual(ep); });
+      } else {
+        manual(ep);
+      }
+    });
+  });
+
+  var targetEp = null;
+  if (location.hash === '#3' || location.search.indexOf('ep=3') !== -1) targetEp = '3';
+  else if (location.hash === '#2' || location.search.indexOf('ep=2') !== -1) targetEp = '2';
+  if (targetEp) {
+    var card = document.getElementById('card-' + targetEp);
+    if (card) {
+      card.classList.add('highlight');
+      setTimeout(function () { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
     }
-  }
-
-  btns.forEach(function (b) { if (b) b.addEventListener('click', copyIt); });
-
-  var cta = document.getElementById('cta');
-  var sticky = document.querySelector('.sticky');
-  if (cta && sticky && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { sticky.classList.toggle('show', !en.isIntersecting); });
-    }, { rootMargin: '-10px 0px 0px 0px', threshold: 0.15 }).observe(cta);
   }
 })();
 </script>
