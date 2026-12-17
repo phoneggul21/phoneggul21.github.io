@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="format-detection" content="telephone=no">
+<title>사파리 오른손 뒤로가기 (버튼 + 스와이프) · 폰꿀팁</title>
+<meta name="description" content="한 손으로 버튼 톡 &amp; 오른쪽 끝 스와이프로 바로 뒤로가기 — 사파리 확장 코드 한 번에 복사하기">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#0b0f17; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+  --fg:#e9f0fa; --muted:#9bafc8; --accent:#38bdf8; --accent-dim:rgba(56,189,248,.16);
+  --ok:#34d399;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg); color-scheme:dark;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.55;
+  word-break:keep-all; overflow-wrap:break-word;
+  background-image:
+    radial-gradient(720px 420px at 84% -8%, rgba(56,189,248,.16), transparent 62%),
+    radial-gradient(560px 380px at 8% 4%, rgba(129,90,255,.13), transparent 66%);
+  background-repeat:no-repeat;
+  min-height:100vh;
+}
+.wrap{max-width:480px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+.brand{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#bfe6fb;
+  background:var(--accent-dim); border:1px solid rgba(56,189,248,.34);
+  padding:6px 11px;border-radius:999px;
+}
+h1{margin:16px 0 0;font-size:25px;line-height:1.32;letter-spacing:-.02em;font-weight:800}
+h1 .hl{color:var(--accent)}
+.sub{margin:9px 0 0;font-size:14px;color:var(--muted);letter-spacing:-.01em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px;
+  box-shadow:0 12px 34px rgba(0,0,0,.3); backdrop-filter:blur(14px) saturate(130%); -webkit-backdrop-filter:blur(14px) saturate(130%)}
+.card h2{margin:0 0 12px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.card h2 .n{font-size:11px;color:var(--accent);border:1px solid rgba(56,189,248,.4);border-radius:999px;padding:2px 8px;font-weight:700}
+.btn{
+  -webkit-appearance:none;appearance:none;border:0;width:100%;cursor:pointer;
+  font-family:inherit;font-size:17px;font-weight:800;letter-spacing:-.01em;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  min-height:60px;padding:16px 18px;border-radius:16px;color:#04131d;
+  background:linear-gradient(180deg,#7dd8ff,#38bdf8 62%,#1ea4e0);
+  box-shadow:0 10px 26px rgba(56,189,248,.34), inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .14s cubic-bezier(.22,1,.36,1), box-shadow .2s, filter .2s;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.975);box-shadow:0 4px 14px rgba(56,189,248,.3)}
+.btn.done{background:linear-gradient(180deg,#6ff0c2,#34d399 62%,#12b981);color:#03241a;box-shadow:0 10px 26px rgba(52,211,153,.36), inset 0 1px 0 rgba(255,255,255,.5)}
+.hint{margin:10px 2px 0;font-size:12px;color:#93a7bf;text-align:center;letter-spacing:-.01em}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{position:relative;padding:0 0 0 34px;margin:0 0 15px;font-size:14px;color:#d3e0f0;letter-spacing:-.01em}
+ol.steps li:last-child{margin-bottom:0}
+ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;
+  width:23px;height:23px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:#0b1a26;background:linear-gradient(180deg,#8fe0ff,#38bdf8);
+  box-shadow:0 2px 8px rgba(56,189,248,.32)}
+ol.steps b{color:#fff;font-weight:700}
+ol.steps .em{color:var(--accent);font-weight:700}
+details{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:15px 16px;font-size:14px;font-weight:700;color:#cfe0f2;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary .chev{transition:transform .2s;color:#7f93ae;font-size:12px}
+details[open] summary .chev{transform:rotate(180deg)}
+pre{margin:0;padding:0 0 4px;overflow:auto;max-height:52vh;-webkit-overflow-scrolling:touch;
+  border-top:1px solid var(--line);background:rgba(0,0,0,.34)}
+code{display:block;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11px;line-height:1.62;color:#a9c7e4;white-space:pre;tab-size:2}
+.foot{margin-top:26px;text-align:center;font-size:11.5px;color:#6b7f99;letter-spacing:.01em}
+.toast{
+  position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,26px);
+  max-width:min(440px,calc(100vw - 28px));width:max-content;
+  padding:13px 17px;border-radius:14px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;
+  color:#06231a;background:linear-gradient(180deg,#8df7cd,#34d399);
+  box-shadow:0 14px 34px rgba(0,0,0,.45);opacity:0;pointer-events:none;z-index:2147483000;
+  transition:opacity .22s, transform .22s cubic-bezier(.22,1,.36,1);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.tipbox{margin-top:12px;font-size:12.5px;color:#93a7bf;letter-spacing:-.01em;line-height:1.6}
+.tipbox b{color:#c9dcee}
+.sticky{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(11,15,23,0),rgba(11,15,23,.92) 34%,rgba(11,15,23,.98));
+  transform:translateY(120%);transition:transform .26s cubic-bezier(.22,1,.36,1);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;
+}
+.sticky.show{transform:translateY(0);pointer-events:auto}
+.sticky .btn{max-width:448px;margin:0 auto;min-height:54px;font-size:16px}
+.sticky.show + .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+  .hero{margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">📱 폰꿀팁 · 사파리 확장 #02</div>
+
+  <h1>사파리 <span class="hl">오른손 뒤로가기</span><br>(버튼 + 스와이프)</h1>
+  <p class="sub">한 손으로 버튼 톡 &amp; 오른쪽 끝 스와이프로 바로 뒤로가기</p>
+
+  <div class="card hero">
+    <button class="btn" id="cta" type="button" aria-label="📋 코드 한 번에 복사하기">
+      <span class="lbl">📋 코드 한 번에 복사하기</span>
+    </button>
+    <p class="hint">누르면 확장 프로그램에 붙여넣을 코드가 클립보드에 담겨요</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">STEP</span> 이렇게 쓰면 돼요</h2>
+    <ol class="steps">
+      <li>사파리 주소창 왼쪽 <b>퍼즐 아이콘</b> → <b>확장 프로그램 설명</b></li>
+      <li>맨 아래 입력창에 복사한 코드 <b>붙여넣기</b> → <b>전송</b> → <span class="em">생성</span></li>
+      <li>상단 제목 → 권한 2개 <b>허용</b> → <b>사용해 보기</b> → <b>체크(✓)</b></li>
+    </ol>
+    <div class="tipbox">💡 버튼은 화면 <b>오른쪽 중간</b>에 떠 있고, 오른쪽 끝에서 왼쪽으로 <b>살짝 밀어도</b> 뒤로가요.</div>
+  </div>
+
+  <details id="codebox">
+    <summary>코드 직접 보기 / 수동으로 복사하기 <span class="chev">▼</span></summary>
+    <pre><code id="code-view">(function () {
+  if (window.top !== window.self || window.__pickleBackAll) return;
+  window.__pickleBackAll = true;
+
+  var GLOW = 'rgba(56,189,248,0.95)';
+  var GLOW_BOX = 'inset 0 1px 1px rgba(255,255,255,0.5), 0 0 18px rgba(56,189,248,0.75)';
+  var OFF_BOX = 'inset 0 1px 1px rgba(255,255,255,0.45), 0 8px 24px rgba(0,0,0,0.38)';
+  var OFF_BG = 'linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02))';
+  var ON_BG = 'linear-gradient(145deg, rgba(56,189,248,0.38), rgba(56,189,248,0.1))';
+  var SVG = '&lt;svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M15 18l-6-6 6-6"/&gt;&lt;/svg&gt;';
+
+  var st = document.createElement('style');
+  st.textContent = '.pk-nosel{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;}';
+  (document.head || document.documentElement).appendChild(st);
+
+  var btn = document.createElement('div');
+  btn.className = 'pk-nosel';
+  btn.setAttribute('data-pk-keep', '1');
+  btn.innerHTML = SVG;
+  Object.assign(btn.style, {
+    position: 'fixed', zIndex: '2147483647', width: '44px', height: '44px', borderRadius: '50%',
+    right: '8px', top: '390px', background: OFF_BG,
+    backdropFilter: 'blur(8px) saturate(140%)', webkitBackdropFilter: 'blur(8px) saturate(140%)',
+    border: '1px solid rgba(255,255,255,0.32)', boxShadow: OFF_BOX,
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    transition: 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s, background 0.2s'
+  });
+
+  var pill = document.createElement('div');
+  pill.className = 'pk-nosel';
+  pill.setAttribute('data-pk-keep', '1');
+  pill.innerHTML = SVG;
+  Object.assign(pill.style, {
+    position: 'fixed', zIndex: '2147483647', right: '10px', top: '50%',
+    height: '36px', padding: '0 10px', borderRadius: '999px',
+    background: OFF_BG, pointerEvents: 'none', opacity: '0',
+    backdropFilter: 'blur(10px) saturate(140%)', webkitBackdropFilter: 'blur(10px) saturate(140%)',
+    border: '1px solid rgba(255,255,255,0.32)', boxShadow: OFF_BOX,
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    transition: 'opacity 0.15s, border-color 0.15s, box-shadow 0.15s, background 0.15s'
+  });
+
+  btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  var going = false;
+  function styleGlow(el, on) {
+    el.style.borderColor = on ? GLOW : 'rgba(255,255,255,0.32)';
+    el.style.boxShadow = on ? GLOW_BOX : OFF_BOX;
+    el.style.background = on ? ON_BG : OFF_BG;
+  }
+  function hidePill() {
+    pill.style.opacity = '0';
+    pill.style.transform = 'translateX(0)';
+    styleGlow(pill, false);
+  }
+  function goBack(fromGesture) {
+    if (going) return;
+    going = true;
+    styleGlow(fromGesture ? pill : btn, true);
+    setTimeout(function () {
+      history.back();
+      setTimeout(function () {
+        going = false;
+        styleGlow(btn, false);
+        hidePill();
+      }, 450);
+    }, 200);
+  }
+  window.addEventListener('pageshow', function () {
+    going = false;
+    styleGlow(btn, false);
+    hidePill();
+  });
+
+  btn.addEventListener('touchstart', function (e) {
+    e.preventDefault();
+    if (window.getSelection) window.getSelection().removeAllRanges();
+  }, { passive: false });
+
+  btn.addEventListener('touchend', function (e) {
+    e.preventDefault();
+    goBack(false);
+  }, { passive: false });
+
+  btn.addEventListener('touchcancel', function () {
+    going = false; styleGlow(btn, false);
+  });
+
+  var gX = 0, gY = 0, gActive = false;
+  document.addEventListener('touchstart', function (e) {
+    if (e.target === btn || btn.contains(e.target) || e.touches.length !== 1) { gActive = false; return; }
+    var t = e.touches[0];
+    if (t.clientX &gt;= window.innerWidth - 36) {
+      gActive = true; gX = t.clientX; gY = t.clientY;
+      pill.style.top = Math.min(Math.max(40, gY - 18), window.innerHeight - 60) + 'px';
+    } else {
+      gActive = false;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function (e) {
+    if (!gActive || !e.touches.length) return;
+    var t = e.touches[0], dx = t.clientX - gX, dy = Math.abs(t.clientY - gY);
+    if (dy &gt; 55) { gActive = false; hidePill(); return; }
+    if (dx &lt; -10) {
+      pill.style.opacity = '1';
+      pill.style.transform = 'translateX(' + Math.max(-28, dx * 0.45) + 'px)';
+      styleGlow(pill, dx &lt;= -55);
+    } else {
+      hidePill();
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchend', function (e) {
+    if (!gActive || !e.changedTouches.length) return;
+    gActive = false;
+    var t = e.changedTouches[0], dx = t.clientX - gX, dy = Math.abs(t.clientY - gY);
+    if (dx &lt;= -55 &amp;&amp; dy &lt; 45) goBack(true);
+    else hidePill();
+  }, { passive: true });
+
+  document.addEventListener('touchcancel', function () {
+    gActive = false; hidePill();
+  }, { passive: true });
+
+  function mount() {
+    if (document.body) {
+      if (!document.body.contains(btn)) document.body.appendChild(btn);
+      if (!document.body.contains(pill)) document.body.appendChild(pill);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true }); else mount();
+})();
+</code></pre>
+  </details>
+
+  <p class="foot">폰꿀팁</p>
+</div>
+
+<div class="sticky">
+  <button class="btn" id="cta-sticky" type="button" aria-label="📋 코드 한 번에 복사하기">
+    <span class="lbl">📋 코드 한 번에 복사하기</span>
+  </button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="text/plain" id="code-src">(function () {
+  if (window.top !== window.self || window.__pickleBackAll) return;
+  window.__pickleBackAll = true;
+
+  var GLOW = 'rgba(56,189,248,0.95)';
+  var GLOW_BOX = 'inset 0 1px 1px rgba(255,255,255,0.5), 0 0 18px rgba(56,189,248,0.75)';
+  var OFF_BOX = 'inset 0 1px 1px rgba(255,255,255,0.45), 0 8px 24px rgba(0,0,0,0.38)';
+  var OFF_BG = 'linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02))';
+  var ON_BG = 'linear-gradient(145deg, rgba(56,189,248,0.38), rgba(56,189,248,0.1))';
+  var SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+
+  var st = document.createElement('style');
+  st.textContent = '.pk-nosel{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;}';
+  (document.head || document.documentElement).appendChild(st);
+
+  var btn = document.createElement('div');
+  btn.className = 'pk-nosel';
+  btn.setAttribute('data-pk-keep', '1');
+  btn.innerHTML = SVG;
+  Object.assign(btn.style, {
+    position: 'fixed', zIndex: '2147483647', width: '44px', height: '44px', borderRadius: '50%',
+    right: '8px', top: '390px', background: OFF_BG,
+    backdropFilter: 'blur(8px) saturate(140%)', webkitBackdropFilter: 'blur(8px) saturate(140%)',
+    border: '1px solid rgba(255,255,255,0.32)', boxShadow: OFF_BOX,
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    transition: 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s, background 0.2s'
+  });
+
+  var pill = document.createElement('div');
+  pill.className = 'pk-nosel';
+  pill.setAttribute('data-pk-keep', '1');
+  pill.innerHTML = SVG;
+  Object.assign(pill.style, {
+    position: 'fixed', zIndex: '2147483647', right: '10px', top: '50%',
+    height: '36px', padding: '0 10px', borderRadius: '999px',
+    background: OFF_BG, pointerEvents: 'none', opacity: '0',
+    backdropFilter: 'blur(10px) saturate(140%)', webkitBackdropFilter: 'blur(10px) saturate(140%)',
+    border: '1px solid rgba(255,255,255,0.32)', boxShadow: OFF_BOX,
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    transition: 'opacity 0.15s, border-color 0.15s, box-shadow 0.15s, background 0.15s'
+  });
+
+  btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  var going = false;
+  function styleGlow(el, on) {
+    el.style.borderColor = on ? GLOW : 'rgba(255,255,255,0.32)';
+    el.style.boxShadow = on ? GLOW_BOX : OFF_BOX;
+    el.style.background = on ? ON_BG : OFF_BG;
+  }
+  function hidePill() {
+    pill.style.opacity = '0';
+    pill.style.transform = 'translateX(0)';
+    styleGlow(pill, false);
+  }
+  function goBack(fromGesture) {
+    if (going) return;
+    going = true;
+    styleGlow(fromGesture ? pill : btn, true);
+    setTimeout(function () {
+      history.back();
+      setTimeout(function () {
+        going = false;
+        styleGlow(btn, false);
+        hidePill();
+      }, 450);
+    }, 200);
+  }
+  window.addEventListener('pageshow', function () {
+    going = false;
+    styleGlow(btn, false);
+    hidePill();
+  });
+
+  btn.addEventListener('touchstart', function (e) {
+    e.preventDefault();
+    if (window.getSelection) window.getSelection().removeAllRanges();
+  }, { passive: false });
+
+  btn.addEventListener('touchend', function (e) {
+    e.preventDefault();
+    goBack(false);
+  }, { passive: false });
+
+  btn.addEventListener('touchcancel', function () {
+    going = false; styleGlow(btn, false);
+  });
+
+  var gX = 0, gY = 0, gActive = false;
+  document.addEventListener('touchstart', function (e) {
+    if (e.target === btn || btn.contains(e.target) || e.touches.length !== 1) { gActive = false; return; }
+    var t = e.touches[0];
+    if (t.clientX >= window.innerWidth - 36) {
+      gActive = true; gX = t.clientX; gY = t.clientY;
+      pill.style.top = Math.min(Math.max(40, gY - 18), window.innerHeight - 60) + 'px';
+    } else {
+      gActive = false;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function (e) {
+    if (!gActive || !e.touches.length) return;
+    var t = e.touches[0], dx = t.clientX - gX, dy = Math.abs(t.clientY - gY);
+    if (dy > 55) { gActive = false; hidePill(); return; }
+    if (dx < -10) {
+      pill.style.opacity = '1';
+      pill.style.transform = 'translateX(' + Math.max(-28, dx * 0.45) + 'px)';
+      styleGlow(pill, dx <= -55);
+    } else {
+      hidePill();
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchend', function (e) {
+    if (!gActive || !e.changedTouches.length) return;
+    gActive = false;
+    var t = e.changedTouches[0], dx = t.clientX - gX, dy = Math.abs(t.clientY - gY);
+    if (dx <= -55 && dy < 45) goBack(true);
+    else hidePill();
+  }, { passive: true });
+
+  document.addEventListener('touchcancel', function () {
+    gActive = false; hidePill();
+  }, { passive: true });
+
+  function mount() {
+    if (document.body) {
+      if (!document.body.contains(btn)) document.body.appendChild(btn);
+      if (!document.body.contains(pill)) document.body.appendChild(pill);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true }); else mount();
+})();
+</script>
+<script>
+(function () {
+  var codeEl = document.getElementById('code-src');
+  var btns = [document.getElementById('cta'), document.getElementById('cta-sticky')];
+  var toast = document.getElementById('toast');
+  var timer = null;
+
+  function codeText() { return codeEl.textContent; }
+
+  function markDone() {
+    btns.forEach(function (b) { if (b) { b.classList.add('done'); b.querySelector('.lbl').textContent = '✅ 복사 완료!'; } });
+    toast.textContent = '✅ 복사 완료! 사파리 확장 프로그램에 붙여넣으세요';
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      btns.forEach(function (b) { if (b) { b.classList.remove('done'); b.querySelector('.lbl').textContent = '📋 코드 한 번에 복사하기'; } });
+      toast.classList.remove('show');
+    }, 2500);
+  }
+
+  function manual() {
+    var d = document.getElementById('codebox');
+    d.open = true;
+    d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    toast.textContent = '아래 코드를 길게 눌러 직접 복사해 주세요';
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('show'); }, 3200);
+  }
+
+  function legacyCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = codeText();
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;';
+    document.body.appendChild(ta);
+    var sel = window.getSelection && window.getSelection();
+    var saved = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, 99999); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (saved && sel) { sel.removeAllRanges(); sel.addRange(saved); }
+    return ok;
+  }
+
+  function copyIt() {
+    // 1) 동기 fallback 먼저 (iOS 사파리에서 제스처 안에서 확실히 동작)
+    if (legacyCopy()) { markDone(); return; }
+    // 2) 최신 클립보드 API
+    var text = codeText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markDone, manual);
+    } else {
+      manual();
+    }
+  }
+
+  btns.forEach(function (b) { if (b) b.addEventListener('click', copyIt); });
+
+  var cta = document.getElementById('cta');
+  var sticky = document.querySelector('.sticky');
+  if (cta && sticky && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { sticky.classList.toggle('show', !en.isIntersecting); });
+    }, { rootMargin: '-10px 0px 0px 0px', threshold: 0.15 }).observe(cta);
+  }
+})();
+</script>
+</body>
+</html>
