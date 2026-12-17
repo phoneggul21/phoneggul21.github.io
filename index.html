@@ -27,53 +27,53 @@ body{
   background-repeat:no-repeat;
   min-height:100vh;
 }
-.wrap{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom))}
+.wrap{max-width:480px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 15px calc(30px + env(safe-area-inset-bottom))}
 .brand{
-  display:inline-flex;align-items:center;gap:7px;
-  font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#bfe6fb;
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:700;letter-spacing:.02em;color:#bfe6fb;
   background:var(--accent-dim); border:1px solid rgba(56,189,248,.34);
-  padding:5px 11px;border-radius:999px;
+  padding:4px 10px;border-radius:999px;
 }
-h1{margin:14px 0 0;font-size:23px;line-height:1.32;letter-spacing:-.02em;font-weight:800}
+h1{margin:10px 0 0;font-size:21px;line-height:1.3;letter-spacing:-.02em;font-weight:800}
 h1 .hl{color:var(--accent)}
-.sub{margin:7px 0 0;font-size:13.5px;color:var(--muted);letter-spacing:-.01em}
+.sub{margin:5px 0 0;font-size:13px;color:var(--muted);letter-spacing:-.01em}
 
 .ep-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;
-  box-shadow:0 12px 32px rgba(0,0,0,.28); backdrop-filter:blur(14px) saturate(130%); -webkit-backdrop-filter:blur(14px) saturate(130%);
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-top:11px;
+  box-shadow:0 10px 28px rgba(0,0,0,.28); backdrop-filter:blur(14px) saturate(130%); -webkit-backdrop-filter:blur(14px) saturate(130%);
   transition:border-color .2s, box-shadow .2s;
 }
 .ep-card.highlight{
   border-color:var(--line-2);
-  box-shadow:0 12px 32px rgba(56,189,248,.16);
+  box-shadow:0 10px 28px rgba(56,189,248,.16);
 }
-.ep-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ep-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .ep-badge{
   display:inline-flex;align-items:center;gap:5px;
-  font-size:11.5px;font-weight:800;letter-spacing:.01em;
+  font-size:11px;font-weight:800;letter-spacing:.01em;
   color:#04131d;background:linear-gradient(180deg,#8fe0ff,#38bdf8);
-  padding:3px 9px;border-radius:999px;
+  padding:2.5px 8px;border-radius:999px;
 }
 .ep-badge.ep2{color:#dbeafe;background:rgba(129,140,248,.24);border:1px solid rgba(129,140,248,.45)}
-.ep-title{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.3}
-.ep-desc{margin:5px 0 13px;font-size:13px;color:var(--muted);letter-spacing:-.01em}
+.ep-title{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.28}
+.ep-desc{margin:4px 0 10px;font-size:12.5px;color:var(--muted);letter-spacing:-.01em}
 
 .btn{
   -webkit-appearance:none;appearance:none;border:0;width:100%;cursor:pointer;
-  font-family:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;
+  font-family:inherit;font-size:15.5px;font-weight:800;letter-spacing:-.01em;
   display:flex;align-items:center;justify-content:center;gap:8px;
-  min-height:54px;padding:14px 16px;border-radius:14px;color:#04131d;
+  min-height:48px;padding:12px 14px;border-radius:13px;color:#04131d;
   background:linear-gradient(180deg,#7dd8ff,#38bdf8 62%,#1ea4e0);
-  box-shadow:0 8px 22px rgba(56,189,248,.3), inset 0 1px 0 rgba(255,255,255,.55);
+  box-shadow:0 8px 20px rgba(56,189,248,.28), inset 0 1px 0 rgba(255,255,255,.55);
   transition:transform .14s cubic-bezier(.22,1,.36,1), box-shadow .2s;
   touch-action:manipulation; -webkit-tap-highlight-color:transparent;
 }
 .btn:active{transform:scale(.975);box-shadow:0 4px 12px rgba(56,189,248,.28)}
-.btn.done{background:linear-gradient(180deg,#6ff0c2,#34d399 62%,#12b981);color:#03241a;box-shadow:0 8px 22px rgba(52,211,153,.34), inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.done{background:linear-gradient(180deg,#6ff0c2,#34d399 62%,#12b981);color:#03241a;box-shadow:0 8px 20px rgba(52,211,153,.34), inset 0 1px 0 rgba(255,255,255,.5)}
 
-details.codebox{margin-top:11px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(0,0,0,.22);overflow:hidden}
+details.codebox{margin-top:9px;border:1px solid rgba(255,255,255,.08);border-radius:11px;background:rgba(0,0,0,.22);overflow:hidden}
 details.codebox summary{
-  list-style:none;cursor:pointer;padding:10px 13px;font-size:12.5px;font-weight:700;color:#b4c7de;
+  list-style:none;cursor:pointer;padding:8px 12px;font-size:12px;font-weight:700;color:#b4c7de;
   display:flex;align-items:center;justify-content:space-between;gap:8px;letter-spacing:-.01em;
 }
 details.codebox summary::-webkit-details-marker{display:none}
@@ -167,7 +167,7 @@ ol.steps .em{color:var(--accent);font-weight:700}
     <ol class="steps">
       <li>사파리 주소창 왼쪽 <b>퍼즐 아이콘</b> → <b>확장 프로그램 설명</b></li>
       <li>맨 아래 입력창에 복사한 코드 <b>붙여넣기</b> → <b>전송</b> → <span class="em">생성</span></li>
-      <li>상단 제목 → 권한 2개 <b>허용</b> → <b>사용해 보기</b> → <b>체크(✓)</b></li>
+      <li>상단 제목 → 권한 2개 <b>허용</b> (<b>항상 허용 · 모든 웹사이트</b>) → <b>사용해 보기</b> → <b>체크(✓)</b></li>
     </ol>
   </div>
 
@@ -395,6 +395,13 @@ ol.steps .em{color:var(--accent);font-weight:700}
     if (src && view) view.textContent = src.textContent.trim();
   });
 
+  var ua = navigator.userAgent || '';
+  var isInApp = /YouTube|KAKAOTALK|Instagram|FBAN|FBAV|Line|NAVER/i.test(ua) || (/iPhone|iPad|iPod/i.test(ua) && !/Safari\//i.test(ua));
+  if (isInApp) {
+    var banner = document.getElementById('inapp-banner');
+    if (banner) banner.classList.add('show');
+  }
+
   var toast = document.getElementById('toast');
   var timer = null;
 
@@ -402,7 +409,7 @@ ol.steps .em{color:var(--accent);font-weight:700}
     toast.textContent = msg;
     toast.classList.add('show');
     clearTimeout(timer);
-    timer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+    timer = setTimeout(function () { toast.classList.remove('show'); }, 2800);
   }
 
   function markDone(btn, ep) {
@@ -410,7 +417,11 @@ ol.steps .em{color:var(--accent);font-weight:700}
     var orig = btn.getAttribute('data-label') || ('📋 ' + name + ' 코드 복사하기');
     btn.classList.add('done');
     btn.querySelector('.lbl').textContent = '✅ ' + name + ' 복사 완료!';
-    showToast('✅ [' + name + '] 코드 복사 완료! 사파리에 붙여넣으세요');
+    if (isInApp) {
+      showToast('✅ [' + name + '] 복사 완료! 오른쪽 아래 나침반 눌러 사파리로 여세요');
+    } else {
+      showToast('✅ [' + name + '] 코드 복사 완료! 사파리에 붙여넣으세요');
+    }
     clearTimeout(btn._t);
     btn._t = setTimeout(function () {
       btn.classList.remove('done');
@@ -459,13 +470,6 @@ ol.steps .em{color:var(--accent);font-weight:700}
       }
     });
   });
-
-  var ua = navigator.userAgent || '';
-  var isInApp = /YouTube|KAKAOTALK|Instagram|FBAN|FBAV|Line|NAVER/i.test(ua) || (/iPhone|iPad|iPod/i.test(ua) && !/Safari\//i.test(ua));
-  if (isInApp) {
-    var banner = document.getElementById('inapp-banner');
-    if (banner) banner.classList.add('show');
-  }
 
   var targetEp = null;
   if (location.hash === '#3' || location.search.indexOf('ep=3') !== -1) targetEp = '3';
