@@ -119,30 +119,30 @@ ol.steps .em{color:var(--accent);font-weight:700}
 
   <section class="ep-card" id="card-2">
     <div class="ep-head">
-      <span class="ep-badge ep2">👆 2탄</span>
+      <span class="ep-badge ep2">👆 뒤로가기</span>
     </div>
     <h2 class="ep-title">사파리 오른손 뒤로가기 (버튼 + 스와이프)</h2>
     <p class="ep-desc">화면 오른쪽 중간 버튼 톡 &amp; 오른쪽 끝 왼쪽 스와이프로 바로 뒤로가기</p>
-    <button class="btn copy-btn" type="button" data-ep="2" data-label="👆 2탄 코드 복사하기">
-      <span class="lbl">📋 2탄 코드 복사하기</span>
+    <button class="btn copy-btn" type="button" data-ep="2" data-name="뒤로가기" data-label="📋 뒤로가기 코드 복사하기">
+      <span class="lbl">📋 뒤로가기 코드 복사하기</span>
     </button>
     <details class="codebox" id="box-2">
-      <summary>2탄 코드 직접 보기 / 수동 복사 <span class="chev">▼</span></summary>
+      <summary>뒤로가기 코드 직접 보기 / 수동 복사 <span class="chev">▼</span></summary>
       <pre><code id="view-2"></code></pre>
     </details>
   </section>
 
   <section class="ep-card" id="card-3">
     <div class="ep-head">
-      <span class="ep-badge">✨ 3탄</span>
+      <span class="ep-badge">✨ 스크롤 막대</span>
     </div>
-    <h2 class="ep-title">사파리 상단 네온 스크롤 막대</h2>
+    <h2 class="ep-title">사파리 상단 네온 스크롤 막대 (빛나는 줄)</h2>
     <p class="ep-desc">긴 글 읽을 때 다이나믹 아일랜드 아래 네온 빛줄기로 진행률 1초 확인</p>
-    <button class="btn copy-btn" type="button" data-ep="3" data-label="✨ 3탄 코드 복사하기">
-      <span class="lbl">📋 3탄 코드 복사하기</span>
+    <button class="btn copy-btn" type="button" data-ep="3" data-name="스크롤 막대" data-label="📋 스크롤 막대 코드 복사하기">
+      <span class="lbl">📋 스크롤 막대 코드 복사하기</span>
     </button>
     <details class="codebox" id="box-3">
-      <summary>3탄 코드 직접 보기 / 수동 복사 <span class="chev">▼</span></summary>
+      <summary>스크롤 막대 코드 직접 보기 / 수동 복사 <span class="chev">▼</span></summary>
       <pre><code id="view-3"></code></pre>
     </details>
   </section>
@@ -391,14 +391,15 @@ ol.steps .em{color:var(--accent);font-weight:700}
   }
 
   function markDone(btn, ep) {
-    var orig = btn.getAttribute('data-label') || ('📋 ' + ep + '탄 코드 복사하기');
+    var name = btn.getAttribute('data-name') || (ep + '탄');
+    var orig = btn.getAttribute('data-label') || ('📋 ' + name + ' 코드 복사하기');
     btn.classList.add('done');
-    btn.querySelector('.lbl').textContent = '✅ ' + ep + '탄 복사 완료!';
-    showToast('✅ ' + ep + '탄 코드 복사 완료! 사파리에 붙여넣으세요');
+    btn.querySelector('.lbl').textContent = '✅ ' + name + ' 복사 완료!';
+    showToast('✅ [' + name + '] 코드 복사 완료! 사파리에 붙여넣으세요');
     clearTimeout(btn._t);
     btn._t = setTimeout(function () {
       btn.classList.remove('done');
-      btn.querySelector('.lbl').textContent = '📋 ' + ep + '탄 코드 복사하기';
+      btn.querySelector('.lbl').textContent = orig;
     }, 2500);
   }
 
