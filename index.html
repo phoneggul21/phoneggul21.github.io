@@ -116,8 +116,8 @@ code{display:block;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Co
   <div class="brand">📱 폰꿀팁 · 사파리 확장</div>
 
   <div class="tabs" role="tablist">
-    <button class="tab active" type="button" data-ep="3">✨ 3탄 스크롤 막대</button>
-    <button class="tab" type="button" data-ep="2">👆 2탄 뒤로가기</button>
+    <button class="tab active" type="button" data-ep="2">👆 2탄 뒤로가기</button>
+    <button class="tab" type="button" data-ep="3">✨ 3탄 스크롤 막대</button>
   </div>
 
   <h1 id="ep-title">사파리 상단 <span class="hl">네온 스크롤 막대</span></h1>
@@ -383,7 +383,7 @@ code{display:block;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Co
     }
   };
 
-  var curEp = '3';
+  var curEp = '2';
   var titleEl = document.getElementById('ep-title');
   var subEl = document.getElementById('ep-sub');
   var tipEl = document.getElementById('ep-tip');
@@ -410,10 +410,10 @@ code{display:block;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Co
     t.addEventListener('click', function () { renderEp(t.getAttribute('data-ep')); });
   });
 
-  if (location.hash === '#2' || location.search.indexOf('ep=2') !== -1) {
-    renderEp('2');
-  } else {
+  if (location.hash === '#3' || location.search.indexOf('ep=3') !== -1) {
     renderEp('3');
+  } else {
+    renderEp('2');
   }
 
   var btns = [document.getElementById('cta'), document.getElementById('cta-sticky')];
