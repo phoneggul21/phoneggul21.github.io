@@ -13,8 +13,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0f17">
 <meta name="format-detection" content="telephone=no">
-<title>폰꿀팁 · 사파리 확장 코드 1초 복사</title>
-<meta name="description" content="아이폰 사파리 꿀기능 확장 프로그램 코드 한 번에 복사하기">
+<title>폰꿀팁 · 자료 모음</title>
+<meta name="description" content="아이폰 꿀팁 자료 모음 — 무음 벨소리 파일 다운로드 및 사파리 확장 코드 1초 복사">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -46,6 +46,21 @@ h1{margin:10px 0 0;font-size:21px;line-height:1.3;letter-spacing:-.02em;font-wei
 h1 .hl{color:var(--accent)}
 .sub{margin:5px 0 0;font-size:13px;color:var(--muted);letter-spacing:-.01em}
 
+.jump-bar{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;
+}
+.jump-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:12px;font-weight:700;letter-spacing:-.01em;
+  color:#cbe4f9;text-decoration:none;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  padding:5px 10px;border-radius:999px;
+  transition:background .15s,border-color .15s,transform .12s;
+  -webkit-tap-highlight-color:transparent;
+}
+.jump-chip:active{transform:scale(.96);background:var(--accent-dim);border-color:rgba(56,189,248,.45)}
+.jump-chip.new{color:#04131d;background:linear-gradient(180deg,#a7f3d0,#34d399);border-color:transparent}
+
 .ep-card{
   background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-top:11px;
   box-shadow:0 10px 28px rgba(0,0,0,.28); backdrop-filter:blur(14px) saturate(130%); -webkit-backdrop-filter:blur(14px) saturate(130%);
@@ -63,11 +78,13 @@ h1 .hl{color:var(--accent)}
   padding:2.5px 8px;border-radius:999px;
 }
 .ep-badge.ep2{color:#dbeafe;background:rgba(129,140,248,.24);border:1px solid rgba(129,140,248,.45)}
+.ep-badge.ep5{color:#03241a;background:linear-gradient(180deg,#a7f3d0,#34d399)}
+.ep-badge.ep1{color:#fde68a;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.36)}
 .ep-title{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.28}
 .ep-desc{margin:4px 0 10px;font-size:12.5px;color:var(--muted);letter-spacing:-.01em}
 
 .btn{
-  -webkit-appearance:none;appearance:none;border:0;width:100%;cursor:pointer;
+  -webkit-appearance:none;appearance:none;border:0;width:100%;cursor:pointer;text-decoration:none;
   font-family:inherit;font-size:15.5px;font-weight:800;letter-spacing:-.01em;
   display:flex;align-items:center;justify-content:center;gap:8px;
   min-height:48px;padding:12px 14px;border-radius:13px;color:#04131d;
@@ -78,6 +95,20 @@ h1 .hl{color:var(--accent)}
 }
 .btn:active{transform:scale(.975);box-shadow:0 4px 12px rgba(56,189,248,.28)}
 .btn.done{background:linear-gradient(180deg,#6ff0c2,#34d399 62%,#12b981);color:#03241a;box-shadow:0 8px 20px rgba(52,211,153,.34), inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.btn-sub{
+  background:rgba(255,255,255,.08);color:#e9f0fa;border:1px solid rgba(255,255,255,.15);
+  box-shadow:none;font-size:14px;min-height:42px;
+}
+
+.guide-box{
+  margin-top:10px;padding:10px 12px;border-radius:11px;
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);
+  font-size:12px;line-height:1.56;color:#cbd8e8;letter-spacing:-.01em;
+}
+.guide-box .g-row{margin:0 0 5px}
+.guide-box .g-row:last-child{margin-bottom:0}
+.guide-box b{color:#fff;font-weight:700}
+.guide-box .g-note{color:#9bafc8;font-size:11.5px}
 
 details.codebox{margin-top:9px;border:1px solid rgba(255,255,255,.08);border-radius:11px;background:rgba(0,0,0,.22);overflow:hidden}
 details.codebox summary{
@@ -131,14 +162,36 @@ ol.steps .em{color:var(--accent);font-weight:700}
 </head>
 <body>
 <div class="wrap">
-  <div class="brand">📱 폰꿀팁 · 사파리 확장 코드 모음</div>
-  <h1>보고 온 영상의 <span class="hl">코드를 바로 복사</span>하세요</h1>
-  <p class="sub">원하는 기능 아래 복사 버튼만 누르면 바로 클립보드에 담겨요</p>
+  <div class="brand">📱 폰꿀팁 · 자료 모음</div>
+  <h1>보고 온 영상의 <span class="hl">자료를 바로 받으세요</span></h1>
+  <p class="sub">벨소리 파일 다운로드부터 사파리 확장 코드 1초 복사까지 한곳에 모았어요</p>
+
+  <nav class="jump-bar" aria-label="영상별 바로가기">
+    <a class="jump-chip new" href="#card-5">5탄 · 무음 벨소리</a>
+    <a class="jump-chip" href="#card-3">3탄 · 스크롤 막대</a>
+    <a class="jump-chip" href="#card-2">2탄 · 뒤로가기</a>
+    <a class="jump-chip" href="#card-1">1탄 · 주차위치</a>
+  </nav>
 
   <div class="inapp-banner" id="inapp-banner" role="note">
     <span>🧭</span>
-    <span>유튜브 앱 안에서 열렸다면, 아래 버튼으로 <b>코드 복사 후 오른쪽 아래 [나침반 아이콘]</b>을 눌러 사파리로 열어 주세요!</span>
+    <span>유튜브 앱 안에서 열렸다면, 아래 버튼 이용 후 <b>오른쪽 아래 [나침반 아이콘]</b>을 눌러 사파리로 열어 주세요!</span>
   </div>
+
+  <section class="ep-card" id="card-5">
+    <div class="ep-head">
+      <span class="ep-badge ep5">🔇 5탄 · 특정 번호 무음 벨소리</span>
+    </div>
+    <h2 class="ep-title">특정 번호 몰래 무음 처리 벨소리</h2>
+    <p class="ep-desc">차단 없이 원하는 연락처 벨소리만 조용히 무음으로 바꾸는 전용 파일</p>
+    <a class="btn" id="btn-download-silent" href="silent.m4r" download="무음.m4r">
+      <span class="lbl">📥 무음 벨소리 (무음.m4r) 다운로드</span>
+    </a>
+    <div class="guide-box" aria-label="아이폰 적용 가이드">
+      <p class="g-row"><b>• iOS 26 이상</b>: 다운로드 → <b>파일</b> 앱에서 열기 → 공유 → <b>'벨소리로 사용'</b> 선택<br><span class="g-note">(기본 벨소리가 바뀌면 원래 벨소리만 다시 지정, 이후 연락처 벨소리에서 '무음' 선택)</span></p>
+      <p class="g-row"><b>• iOS 18 이하</b>: 무료 앱 <b>'GarageBand(개러지밴드)'</b>에서 파일 불러오기 후 공유 → <b>'벨소리'</b>로 내보내기</p>
+    </div>
+  </section>
 
   <section class="ep-card" id="card-3">
     <div class="ep-head">
@@ -170,8 +223,19 @@ ol.steps .em{color:var(--accent);font-weight:700}
     </details>
   </section>
 
+  <section class="ep-card" id="card-1">
+    <div class="ep-head">
+      <span class="ep-badge ep1">🚗 1탄 · 주차위치</span>
+    </div>
+    <h2 class="ep-title">주차위치 자동 저장 단축어</h2>
+    <p class="ep-desc">차 내릴 때 블루투스 끊기면 현재 위치 자동 기록 (별도 코드 없이 단축어 앱에서 설정)</p>
+    <a class="btn btn-sub" href="https://youtube.com/shorts/EoFc-GNgl2A" target="_blank" rel="noopener">
+      <span class="lbl">▶️ 1탄 쇼츠 영상 다시 보기</span>
+    </a>
+  </section>
+
   <div class="card">
-    <h2><span class="n">STEP</span> 이렇게 쓰면 돼요 (공통)</h2>
+    <h2><span class="n">STEP</span> 사파리 확장 이렇게 쓰면 돼요 (2·3탄 공통)</h2>
     <ol class="steps">
       <li>사파리 주소창 왼쪽 <b>퍼즐 아이콘</b> → <b>확장 프로그램 설명</b></li>
       <li>맨 아래 입력창에 복사한 코드 <b>붙여넣기</b> → <b>전송</b> → <span class="em">생성</span></li>
@@ -484,9 +548,34 @@ ol.steps .em{color:var(--accent);font-weight:700}
     });
   });
 
+  var dlBtn = document.getElementById('btn-download-silent');
+  if (dlBtn) {
+    dlBtn.addEventListener('click', function () {
+      if (typeof gtag === 'function') {
+        gtag('event', 'download_silent_m4r', { file_name: 'silent.m4r', episode: 'ep5' });
+      }
+      showToast('📥 무음.m4r 다운로드를 시작해요! 파일 앱에서 확인해 주세요');
+    });
+  }
+
+  document.querySelectorAll('.jump-chip').forEach(function (chip) {
+    chip.addEventListener('click', function (e) {
+      var id = (chip.getAttribute('href') || '').replace('#', '');
+      var card = id ? document.getElementById(id) : null;
+      if (card) {
+        e.preventDefault();
+        document.querySelectorAll('.ep-card.highlight').forEach(function (el) { el.classList.remove('highlight'); });
+        card.classList.add('highlight');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
+
   var targetEp = null;
-  if (location.hash === '#3' || location.search.indexOf('ep=3') !== -1) targetEp = '3';
+  if (location.hash === '#5' || location.search.indexOf('ep=5') !== -1) targetEp = '5';
+  else if (location.hash === '#3' || location.search.indexOf('ep=3') !== -1) targetEp = '3';
   else if (location.hash === '#2' || location.search.indexOf('ep=2') !== -1) targetEp = '2';
+  else if (location.hash === '#1' || location.search.indexOf('ep=1') !== -1) targetEp = '1';
   if (targetEp) {
     var card = document.getElementById('card-' + targetEp);
     if (card) {
