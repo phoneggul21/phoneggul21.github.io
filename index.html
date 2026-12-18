@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PXJ02MLDFW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PXJ02MLDFW');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0f17">
@@ -415,6 +423,11 @@ ol.steps .em{color:var(--accent);font-weight:700}
   function markDone(btn, ep) {
     var name = btn.getAttribute('data-name') || (ep + '탄');
     var orig = btn.getAttribute('data-label') || ('📋 ' + name + ' 코드 복사하기');
+    if (typeof gtag === 'function') {
+      var evName = ep === '3' ? 'copy_ep3_scroll' : (ep === '2' ? 'copy_ep2_back' : ('copy_ep' + ep));
+      gtag('event', 'copy_code', { episode: 'ep' + ep, tip_name: name });
+      gtag('event', evName, { tip_name: name });
+    }
     btn.classList.add('done');
     btn.querySelector('.lbl').textContent = '✅ ' + name + ' 복사 완료!';
     if (isInApp) {
