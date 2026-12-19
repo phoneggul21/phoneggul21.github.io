@@ -46,20 +46,30 @@ h1{margin:10px 0 0;font-size:21px;line-height:1.3;letter-spacing:-.02em;font-wei
 h1 .hl{color:var(--accent)}
 .sub{margin:5px 0 0;font-size:13px;color:var(--muted);letter-spacing:-.01em}
 
-.jump-bar{
-  display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;
-}
-.jump-chip{
-  display:inline-flex;align-items:center;gap:4px;
-  font-size:12px;font-weight:700;letter-spacing:-.01em;
-  color:#cbe4f9;text-decoration:none;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
-  padding:5px 10px;border-radius:999px;
+.yt-svg{width:17px;height:17px;flex:0 0 auto;display:block}
+.yt-channel-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  width:100%;margin-top:11px;padding:10px 14px;border-radius:12px;
+  font-size:13.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;
+  color:#fecaca;background:rgba(239,68,68,.16);border:1px solid rgba(248,113,113,.38);
   transition:background .15s,border-color .15s,transform .12s;
   -webkit-tap-highlight-color:transparent;
 }
-.jump-chip:active{transform:scale(.96);background:var(--accent-dim);border-color:rgba(56,189,248,.45)}
-.jump-chip.new{color:#04131d;background:linear-gradient(180deg,#a7f3d0,#34d399);border-color:transparent}
+.yt-channel-btn:active{transform:scale(.98);background:rgba(239,68,68,.24);border-color:rgba(248,113,113,.55)}
+
+.jump-bar{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;
+}
+.jump-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:12px;font-weight:800;letter-spacing:-.01em;
+  color:#03241a;text-decoration:none;
+  background:linear-gradient(180deg,#a7f3d0,#34d399);border:1px solid transparent;
+  padding:5px 10px;border-radius:999px;
+  transition:opacity .15s,transform .12s;
+  -webkit-tap-highlight-color:transparent;
+}
+.jump-chip:active{transform:scale(.96);opacity:.86}
 
 .ep-card{
   background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-top:11px;
@@ -74,12 +84,9 @@ h1 .hl{color:var(--accent)}
 .ep-badge{
   display:inline-flex;align-items:center;gap:5px;
   font-size:11px;font-weight:800;letter-spacing:.01em;
-  color:#04131d;background:linear-gradient(180deg,#8fe0ff,#38bdf8);
+  color:#03241a;background:linear-gradient(180deg,#a7f3d0,#34d399);border:1px solid transparent;
   padding:2.5px 8px;border-radius:999px;
 }
-.ep-badge.ep2{color:#dbeafe;background:rgba(129,140,248,.24);border:1px solid rgba(129,140,248,.45)}
-.ep-badge.ep5{color:#03241a;background:linear-gradient(180deg,#a7f3d0,#34d399)}
-.ep-badge.ep1{color:#fde68a;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.36)}
 .ep-title{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.28}
 .ep-desc{margin:4px 0 10px;font-size:12.5px;color:var(--muted);letter-spacing:-.01em}
 
@@ -95,10 +102,12 @@ h1 .hl{color:var(--accent)}
 }
 .btn:active{transform:scale(.975);box-shadow:0 4px 12px rgba(56,189,248,.28)}
 .btn.done{background:linear-gradient(180deg,#6ff0c2,#34d399 62%,#12b981);color:#03241a;box-shadow:0 8px 20px rgba(52,211,153,.34), inset 0 1px 0 rgba(255,255,255,.5)}
-.btn.btn-sub{
-  background:rgba(255,255,255,.08);color:#e9f0fa;border:1px solid rgba(255,255,255,.15);
-  box-shadow:none;font-size:14px;min-height:42px;
+.btn.btn-yt{
+  background:rgba(239,68,68,.16);color:#fecaca;border:1px solid rgba(248,113,113,.38);
+  box-shadow:none;font-size:14px;min-height:42px;padding:10px 14px;margin-bottom:8px;
 }
+.btn.btn-yt:last-child{margin-bottom:0}
+.btn.btn-yt:active{background:rgba(239,68,68,.24);border-color:rgba(248,113,113,.55);box-shadow:none}
 
 .guide-box{
   margin-top:10px;padding:10px 12px;border-radius:11px;
@@ -164,13 +173,18 @@ ol.steps .em{color:var(--accent);font-weight:700}
 <div class="wrap">
   <div class="brand">📱 폰꿀팁 · 자료 모음</div>
   <h1>보고 온 영상의 <span class="hl">자료를 바로 받으세요</span></h1>
+  <a class="yt-channel-btn" id="btn-yt-channel" href="https://www.youtube.com/@phoneggul21" target="_blank" rel="noopener">
+    <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
+    <span>폰꿀팁 유튜브 채널 바로가기 →</span>
+  </a>
   <p class="sub">벨소리 파일 다운로드부터 사파리 확장 코드 1초 복사까지 한곳에 모았어요</p>
 
   <nav class="jump-bar" aria-label="영상별 바로가기">
-    <a class="jump-chip new" href="#card-5">5탄 · 무음 벨소리</a>
-    <a class="jump-chip" href="#card-3">3탄 · 스크롤 막대</a>
-    <a class="jump-chip" href="#card-2">2탄 · 뒤로가기</a>
-    <a class="jump-chip" href="#card-1">1탄 · 주차위치</a>
+    <a class="jump-chip" href="#5" data-ep="5">5. 특정 번호 무음</a>
+    <a class="jump-chip" href="#4" data-ep="4">4. 긴급 연락처 예외</a>
+    <a class="jump-chip" href="#3" data-ep="3">3. 스크롤 막대</a>
+    <a class="jump-chip" href="#2" data-ep="2">2. 뒤로가기</a>
+    <a class="jump-chip" href="#1" data-ep="1">1. 주차위치</a>
   </nav>
 
   <div class="inapp-banner" id="inapp-banner" role="note">
@@ -180,10 +194,16 @@ ol.steps .em{color:var(--accent);font-weight:700}
 
   <section class="ep-card" id="card-5">
     <div class="ep-head">
-      <span class="ep-badge ep5">🔇 5탄 · 특정 번호 무음 벨소리</span>
+      <span class="ep-badge">🔇 5. 특정 번호 무음</span>
     </div>
     <h2 class="ep-title">특정 번호 몰래 무음 처리 벨소리</h2>
     <p class="ep-desc">차단 없이 원하는 연락처 벨소리만 조용히 무음으로 바꾸는 전용 파일</p>
+    <!-- 5번 쇼츠 다시보기 버튼: URL 받으면 아래 주석 해제 후 href만 채우기
+    <a class="btn btn-yt yt-short-btn" href="" target="_blank" rel="noopener" data-ep="5" data-name="특정 번호 무음">
+      <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
+      <span>유튜브 쇼츠 다시보기</span>
+    </a>
+    -->
     <a class="btn" id="btn-download-silent" href="silent.m4r" download="무음.m4r">
       <span class="lbl">📥 무음 벨소리 (무음.m4r) 다운로드</span>
     </a>
@@ -193,12 +213,32 @@ ol.steps .em{color:var(--accent);font-weight:700}
     </div>
   </section>
 
+  <section class="ep-card" id="card-4">
+    <div class="ep-head">
+      <span class="ep-badge">🔔 4. 긴급 연락처 예외</span>
+    </div>
+    <h2 class="ep-title">방해금지·무음이어도 특정인 전화만 울리게</h2>
+    <p class="ep-desc">별도 코드·파일 없이 아이폰 연락처 설정만으로 가족이나 꼭 받아야 하는 전화만 울리게 하는 꿀팁</p>
+    <a class="btn btn-yt yt-short-btn" href="https://youtube.com/shorts/RivYa4gKg7w" target="_blank" rel="noopener" data-ep="4" data-name="긴급 연락처 예외">
+      <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
+      <span>유튜브 쇼츠 다시보기</span>
+    </a>
+    <div class="guide-box" aria-label="긴급 예외 설정 방법">
+      <p class="g-row"><b>• 설정 방법</b>: <b>연락처</b> 앱 → 원하는 사람 선택 → <b>편집</b> → <b>벨소리</b> → <b>'긴급 예외'</b> 켜기</p>
+      <p class="g-row"><span class="g-note">문자 알림도 따로 받고 싶다면 같은 화면의 <b>텍스트 소리 → '긴급 예외'</b>도 함께 켜 두면 돼요.</span></p>
+    </div>
+  </section>
+
   <section class="ep-card" id="card-3">
     <div class="ep-head">
-      <span class="ep-badge">✨ 스크롤 막대</span>
+      <span class="ep-badge">✨ 3. 스크롤 막대</span>
     </div>
     <h2 class="ep-title">사파리 상단 네온 스크롤 막대 (빛나는 줄)</h2>
     <p class="ep-desc">긴 글 읽을 때 다이나믹 아일랜드 아래 네온 빛줄기로 진행률 1초 확인</p>
+    <a class="btn btn-yt yt-short-btn" href="https://youtube.com/shorts/DjpzA9jFQLc" target="_blank" rel="noopener" data-ep="3" data-name="스크롤 막대">
+      <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
+      <span>유튜브 쇼츠 다시보기</span>
+    </a>
     <button class="btn copy-btn" type="button" data-ep="3" data-name="스크롤 막대" data-label="📋 스크롤 막대 코드 복사하기">
       <span class="lbl">📋 스크롤 막대 코드 복사하기</span>
     </button>
@@ -210,10 +250,14 @@ ol.steps .em{color:var(--accent);font-weight:700}
 
   <section class="ep-card" id="card-2">
     <div class="ep-head">
-      <span class="ep-badge ep2">👆 뒤로가기</span>
+      <span class="ep-badge">👆 2. 뒤로가기</span>
     </div>
     <h2 class="ep-title">사파리 오른손 뒤로가기 (버튼 + 스와이프)</h2>
     <p class="ep-desc">화면 오른쪽 중간 버튼 톡 &amp; 오른쪽 끝 왼쪽 스와이프로 바로 뒤로가기</p>
+    <a class="btn btn-yt yt-short-btn" href="https://youtube.com/shorts/B6Eo5gfbBvY" target="_blank" rel="noopener" data-ep="2" data-name="뒤로가기">
+      <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
+      <span>유튜브 쇼츠 다시보기</span>
+    </a>
     <button class="btn copy-btn" type="button" data-ep="2" data-name="뒤로가기" data-label="📋 뒤로가기 코드 복사하기">
       <span class="lbl">📋 뒤로가기 코드 복사하기</span>
     </button>
@@ -225,17 +269,18 @@ ol.steps .em{color:var(--accent);font-weight:700}
 
   <section class="ep-card" id="card-1">
     <div class="ep-head">
-      <span class="ep-badge ep1">🚗 1탄 · 주차위치</span>
+      <span class="ep-badge">🚗 1. 주차위치</span>
     </div>
     <h2 class="ep-title">주차위치 자동 저장 단축어</h2>
     <p class="ep-desc">차 내릴 때 블루투스 끊기면 현재 위치 자동 기록 (별도 코드 없이 단축어 앱에서 설정)</p>
-    <a class="btn btn-sub" href="https://youtube.com/shorts/EoFc-GNgl2A" target="_blank" rel="noopener">
-      <span class="lbl">▶️ 1탄 쇼츠 영상 다시 보기</span>
+    <a class="btn btn-yt yt-short-btn" href="https://youtube.com/shorts/EoFc-GNgl2A" target="_blank" rel="noopener" data-ep="1" data-name="주차위치">
+      <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
+      <span>유튜브 쇼츠 다시보기</span>
     </a>
   </section>
 
   <div class="card">
-    <h2><span class="n">STEP</span> 사파리 확장 이렇게 쓰면 돼요 (2·3탄 공통)</h2>
+    <h2><span class="n">STEP</span> 사파리 확장 이렇게 쓰면 돼요 (2·3번 공통)</h2>
     <ol class="steps">
       <li>사파리 주소창 왼쪽 <b>퍼즐 아이콘</b> → <b>확장 프로그램 설명</b></li>
       <li>맨 아래 입력창에 복사한 코드 <b>붙여넣기</b> → <b>전송</b> → <span class="em">생성</span></li>
@@ -243,7 +288,7 @@ ol.steps .em{color:var(--accent);font-weight:700}
     </ol>
   </div>
 
-  <div class="foot"><a href="https://www.youtube.com/@phoneggul21" target="_blank" rel="noopener">youtube.com/@phoneggul21</a></div>
+  <div class="foot"><a id="link-yt-footer" href="https://www.youtube.com/@phoneggul21" target="_blank" rel="noopener">youtube.com/@phoneggul21</a></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -485,7 +530,7 @@ ol.steps .em{color:var(--accent);font-weight:700}
   }
 
   function markDone(btn, ep) {
-    var name = btn.getAttribute('data-name') || (ep + '탄');
+    var name = btn.getAttribute('data-name') || (ep + '번');
     var orig = btn.getAttribute('data-label') || ('📋 ' + name + ' 코드 복사하기');
     if (typeof gtag === 'function') {
       var evName = ep === '3' ? 'copy_ep3_scroll' : (ep === '2' ? 'copy_ep2_back' : ('copy_ep' + ep));
@@ -558,12 +603,35 @@ ol.steps .em{color:var(--accent);font-weight:700}
     });
   }
 
+  function bindChannelTrack(id, loc) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', function () {
+      if (typeof gtag === 'function') {
+        gtag('event', 'click_youtube_channel', { link_location: loc });
+      }
+    });
+  }
+  bindChannelTrack('btn-yt-channel', 'header');
+  bindChannelTrack('link-yt-footer', 'footer');
+
+  document.querySelectorAll('.yt-short-btn').forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (typeof gtag === 'function') {
+        var ep = el.getAttribute('data-ep') || '';
+        var tipName = el.getAttribute('data-name') || '';
+        gtag('event', 'click_youtube_short', { episode: 'ep' + ep, tip_name: tipName });
+      }
+    });
+  });
+
   document.querySelectorAll('.jump-chip').forEach(function (chip) {
     chip.addEventListener('click', function (e) {
-      var id = (chip.getAttribute('href') || '').replace('#', '');
-      var card = id ? document.getElementById(id) : null;
+      var ep = chip.getAttribute('data-ep') || (chip.getAttribute('href') || '').replace('#', '').replace('card-', '');
+      var card = ep ? document.getElementById('card-' + ep) : null;
       if (card) {
         e.preventDefault();
+        if (history.replaceState) history.replaceState(null, '', '#' + ep);
         document.querySelectorAll('.ep-card.highlight').forEach(function (el) { el.classList.remove('highlight'); });
         card.classList.add('highlight');
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -571,11 +639,9 @@ ol.steps .em{color:var(--accent);font-weight:700}
     });
   });
 
-  var targetEp = null;
-  if (location.hash === '#5' || location.search.indexOf('ep=5') !== -1) targetEp = '5';
-  else if (location.hash === '#3' || location.search.indexOf('ep=3') !== -1) targetEp = '3';
-  else if (location.hash === '#2' || location.search.indexOf('ep=2') !== -1) targetEp = '2';
-  else if (location.hash === '#1' || location.search.indexOf('ep=1') !== -1) targetEp = '1';
+  var hashMatch = (location.hash || '').match(/^#(?:card-)?([1-5])$/);
+  var queryMatch = (location.search || '').match(/[?&]ep=([1-5])\b/);
+  var targetEp = hashMatch ? hashMatch[1] : (queryMatch ? queryMatch[1] : null);
   if (targetEp) {
     var card = document.getElementById('card-' + targetEp);
     if (card) {
