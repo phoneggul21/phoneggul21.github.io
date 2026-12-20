@@ -205,6 +205,7 @@ ol.steps .em{color:var(--accent);font-weight:700}
   <p class="sub">벨소리 파일 다운로드부터 사파리 확장 코드 1초 복사까지 한곳에 모았어요</p>
 
   <nav class="jump-bar" aria-label="영상별 바로가기">
+    <a class="jump-chip" href="#8" data-ep="8">⚡ 화면 번역</a>
     <a class="jump-chip" href="#7" data-ep="7">◀️ 뒤로가기</a>
     <a class="jump-chip" href="#6" data-ep="6">👂 실시간 듣기</a>
     <a class="jump-chip" href="#5" data-ep="5">🔕 무음 벨소리</a>
@@ -217,6 +218,31 @@ ol.steps .em{color:var(--accent);font-weight:700}
     <span>🧭</span>
     <span>유튜브 앱 안에서 열렸다면, 아래 버튼 이용 후 <b>오른쪽 아래 [나침반 아이콘]</b>을 눌러 사파리로 열어 주세요!</span>
   </div>
+
+  <section class="ep-card" id="card-8">
+    <div class="ep-head">
+      <span class="ep-badge">⚡ 아이폰 뒷면 톡톡 1초 화면 번역</span>
+    </div>
+    <h2 class="ep-title">아이폰 뒷면 톡톡 1초 화면 번역 (파파고 vs ChatGPT)</h2>
+    <p class="ep-desc">스크린샷 한 번 찍어서 바로 번역! 무제한 무료 파파고부터 문맥 살린 ChatGPT 번역까지</p>
+    <a class="btn btn-yt yt-short-btn" href="https://youtube.com/shorts/14lej0emE7I" target="_blank" rel="noopener" data-ep="8" data-name="화면 번역">
+      <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
+      <span>유튜브 쇼츠 다시보기</span>
+    </a>
+    <button class="btn copy-btn" type="button" data-ep="8" data-name="번역 프롬프트" data-label="📋 ChatGPT 번역 프롬프트 복사하기" data-toast="✅ [번역 프롬프트] 복사 완료! 단축어에 바로 붙여넣으세요">
+      <span class="lbl">📋 ChatGPT 번역 프롬프트 복사하기</span>
+    </button>
+    <details class="codebox" id="box-8">
+      <summary>ChatGPT 번역 프롬프트 직접 보기 / 수동 복사 <span class="chev">▼</span></summary>
+      <pre><code id="view-8"></code></pre>
+    </details>
+    <div class="guide-box" aria-label="화면 번역 단축어 설정 방법">
+      <p class="g-row"><b>• 파파고 단축어</b> (2번 탭 · 무제한 무료): 단축어 <b>+</b> → <b>[스크린샷 찍기]</b> → <b>[앱과 공유(Papago)]</b></p>
+      <p class="g-row"><b>• ChatGPT 단축어</b> (3번 탭 · 문맥 번역): 단축어 <b>+</b> → <b>[스크린샷 찍기]</b> → <b>[이미지에서 텍스트 추출]</b> → <b>[모델 사용(ChatGPT) + 추출한 텍스트 + 위 프롬프트]</b> → <b>[콘텐츠 보기]</b></p>
+      <p class="g-row"><b>• 뒷면 탭 연결</b>: <b>설정</b> → <b>손쉬운 사용</b> → <b>터치</b> → <b>뒷면 탭</b> (두 번/세 번 탭 연결)</p>
+      <p class="g-row"><span class="g-note">• 지원 기종 안내: 파파고는 <b>모든 아이폰 지원</b> / ChatGPT(모델 사용)는 <b>아이폰 15 Pro · 16 이상</b>(Apple Intelligence 지원 기기)</span></p>
+    </div>
+  </section>
 
   <section class="ep-card" id="card-7">
     <div class="ep-head">
@@ -333,6 +359,10 @@ ol.steps .em{color:var(--accent);font-weight:700}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="text/plain" id="src-8">
+아래 텍스트를 자연스러운 한국어로만 바로 번역해 줘. 불필요한 설명이나 인사말은 빼고 번역 결과만 깔끔하게 보여 줘:
+</script>
 
 <script type="text/plain" id="src-3">
 (() => {
@@ -656,7 +686,7 @@ ol.steps .em{color:var(--accent);font-weight:700}
 </script>
 <script>
 (function () {
-  ['7', '3'].forEach(function (ep) {
+  ['8', '7', '3'].forEach(function (ep) {
     var src = document.getElementById('src-' + ep);
     var view = document.getElementById('view-' + ep);
     if (src && view) view.textContent = src.textContent.trim();
@@ -683,13 +713,16 @@ ol.steps .em{color:var(--accent);font-weight:700}
     var name = btn.getAttribute('data-name') || (ep + '번');
     var orig = btn.getAttribute('data-label') || ('📋 ' + name + ' 코드 복사하기');
     if (typeof gtag === 'function') {
-      var evName = ep === '3' ? 'copy_ep3_scroll' : (ep === '7' ? 'copy_ep7_back' : ('copy_ep' + ep));
+      var evName = ep === '8' ? 'copy_ep8_translate' : (ep === '3' ? 'copy_ep3_scroll' : (ep === '7' ? 'copy_ep7_back' : ('copy_ep' + ep)));
       gtag('event', 'copy_code', { episode: 'ep' + ep, tip_name: name });
       gtag('event', evName, { tip_name: name });
     }
     btn.classList.add('done');
     btn.querySelector('.lbl').textContent = '✅ ' + name + ' 복사 완료!';
-    if (isInApp) {
+    var customToast = btn.getAttribute('data-toast');
+    if (customToast) {
+      showToast(customToast);
+    } else if (isInApp) {
       showToast('✅ [' + name + '] 복사 완료! 오른쪽 아래 나침반 눌러 사파리로 여세요');
     } else {
       showToast('✅ [' + name + '] 코드 복사 완료! 사파리에 붙여넣으세요');
@@ -789,8 +822,8 @@ ol.steps .em{color:var(--accent);font-weight:700}
     });
   });
 
-  var hashMatch = (location.hash || '').match(/^#(?:card-)?([13-7])$/);
-  var queryMatch = (location.search || '').match(/[?&]ep=([13-7])\b/);
+  var hashMatch = (location.hash || '').match(/^#(?:card-)?([13-8])$/);
+  var queryMatch = (location.search || '').match(/[?&]ep=([13-8])\b/);
   var targetEp = hashMatch ? hashMatch[1] : (queryMatch ? queryMatch[1] : null);
   if (targetEp) {
     var card = document.getElementById('card-' + targetEp);
