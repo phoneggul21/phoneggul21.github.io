@@ -294,7 +294,7 @@ ol.steps .em{color:var(--accent);font-weight:700}
     </div>
     <h2 class="ep-title">사파리 오른손 뒤로가기 (버튼 + 스와이프)</h2>
     <p class="ep-desc">화면 오른쪽 중간 버튼 톡 &amp; 오른쪽 끝 왼쪽 스와이프로 바로 뒤로가기</p>
-    <a class="btn btn-yt yt-short-btn" href="https://youtube.com/shorts/B6Eo5gfbBvY" target="_blank" rel="noopener" data-ep="2" data-name="뒤로가기">
+    <a class="btn btn-yt yt-short-btn" href="https://youtube.com/shorts/2DzP-W5s1Dg" target="_blank" rel="noopener" data-ep="2" data-name="뒤로가기">
       <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
       <span>유튜브 쇼츠 다시보기</span>
     </a>
@@ -414,15 +414,23 @@ ol.steps .em{color:var(--accent);font-weight:700}
   if (window.top !== window.self || window.__pickleBackAll) return;
   window.__pickleBackAll = true;
 
+  var KEY = 'pg_back_pos_v2';
+  var SIZE = 44;
+  var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
   var GLOW = 'rgba(56,189,248,0.95)';
   var GLOW_BOX = 'inset 0 1px 1px rgba(255,255,255,0.5), 0 0 18px rgba(56,189,248,0.75)';
-  var OFF_BOX = 'inset 0 1px 1px rgba(255,255,255,0.45), 0 8px 24px rgba(0,0,0,0.38)';
-  var OFF_BG = 'linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02))';
+  var OFF_BOX = isLight
+    ? 'inset 0 1px 1px rgba(255,255,255,0.35), 0 6px 20px rgba(0,0,0,0.28)'
+    : 'inset 0 1px 1px rgba(255,255,255,0.45), 0 8px 24px rgba(0,0,0,0.42)';
+  var OFF_BG = isLight
+    ? 'linear-gradient(145deg, rgba(15,23,42,0.58), rgba(15,23,42,0.38))'
+    : 'linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02))';
   var ON_BG = 'linear-gradient(145deg, rgba(56,189,248,0.38), rgba(56,189,248,0.1))';
-  var SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+  var OFF_BD = isLight ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.32)';
+  var SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.94)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
 
   var st = document.createElement('style');
-  st.textContent = '.pk-nosel{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;}';
+  st.textContent = '.pk-nosel,.pk-nosel *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent!important;}';
   (document.head || document.documentElement).appendChild(st);
 
   var btn = document.createElement('div');
@@ -430,10 +438,10 @@ ol.steps .em{color:var(--accent);font-weight:700}
   btn.setAttribute('data-pk-keep', '1');
   btn.innerHTML = SVG;
   Object.assign(btn.style, {
-    position: 'fixed', zIndex: '2147483647', width: '44px', height: '44px', borderRadius: '50%',
-    right: '8px', top: '390px', background: OFF_BG,
+    position: 'fixed', zIndex: '2147483647', width: SIZE + 'px', height: SIZE + 'px', borderRadius: '50%',
+    background: OFF_BG, touchAction: 'none',
     backdropFilter: 'blur(8px) saturate(140%)', webkitBackdropFilter: 'blur(8px) saturate(140%)',
-    border: '1px solid rgba(255,255,255,0.32)', boxShadow: OFF_BOX,
+    border: '1px solid ' + OFF_BD, boxShadow: OFF_BOX,
     display: 'flex', alignItems: 'center', justifyContent: 'center',
     transition: 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s, background 0.2s'
   });
@@ -447,16 +455,36 @@ ol.steps .em{color:var(--accent);font-weight:700}
     height: '36px', padding: '0 10px', borderRadius: '999px',
     background: OFF_BG, pointerEvents: 'none', opacity: '0',
     backdropFilter: 'blur(10px) saturate(140%)', webkitBackdropFilter: 'blur(10px) saturate(140%)',
-    border: '1px solid rgba(255,255,255,0.32)', boxShadow: OFF_BOX,
+    border: '1px solid ' + OFF_BD, boxShadow: OFF_BOX,
     display: 'flex', alignItems: 'center', justifyContent: 'center',
     transition: 'opacity 0.15s, border-color 0.15s, box-shadow 0.15s, background 0.15s'
   });
+
+  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+  function getDefaultPos() {
+    return { x: window.innerWidth - SIZE - 8, y: Math.min(390, window.innerHeight - SIZE - 20) };
+  }
+  function applyPos(x, y, animate) {
+    var cx = clamp(x, 8, window.innerWidth - SIZE - 8);
+    var cy = clamp(y, 48, window.innerHeight - SIZE - 20);
+    btn.style.transition = animate
+      ? 'left 0.24s cubic-bezier(0.22, 1, 0.36, 1), top 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s, background 0.2s'
+      : 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s, background 0.2s';
+    btn.style.left = cx + 'px';
+    btn.style.top = cy + 'px';
+    return { x: cx, y: cy };
+  }
+
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  var initPos = (saved && typeof saved.x === 'number') ? saved : getDefaultPos();
+  applyPos(initPos.x, initPos.y, false);
 
   btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
   var going = false;
   function styleGlow(el, on) {
-    el.style.borderColor = on ? GLOW : 'rgba(255,255,255,0.32)';
+    el.style.borderColor = on ? GLOW : OFF_BD;
     el.style.boxShadow = on ? GLOW_BOX : OFF_BOX;
     el.style.background = on ? ON_BG : OFF_BG;
   }
@@ -484,18 +512,95 @@ ol.steps .em{color:var(--accent);font-weight:700}
     hidePill();
   });
 
+  var pressTimer = null, tapTimer = null, tapCount = 0;
+  var isDragging = false, moved = false;
+  var startX = 0, startY = 0, originX = 0, originY = 0;
+  var prevSel = '', prevWebSel = '';
+
+  function lockSel(on) {
+    var r = document.documentElement;
+    if (on) {
+      prevSel = r.style.userSelect;
+      prevWebSel = r.style.webkitUserSelect;
+      r.style.userSelect = 'none';
+      r.style.webkitUserSelect = 'none';
+      if (window.getSelection) window.getSelection().removeAllRanges();
+    } else {
+      r.style.userSelect = prevSel;
+      r.style.webkitUserSelect = prevWebSel;
+    }
+  }
+
   btn.addEventListener('touchstart', function (e) {
     e.preventDefault();
     if (window.getSelection) window.getSelection().removeAllRanges();
+    if (e.touches.length > 1) return;
+    var t = e.touches[0];
+    startX = t.clientX; startY = t.clientY;
+    originX = parseFloat(btn.style.left) || 0;
+    originY = parseFloat(btn.style.top) || 0;
+    isDragging = false; moved = false;
+
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(function () {
+      isDragging = true;
+      tapCount = 0;
+      clearTimeout(tapTimer);
+      lockSel(true);
+      btn.style.transform = 'scale(1.12)';
+    }, 360);
   }, { passive: false });
 
-  btn.addEventListener('touchend', function (e) {
+  btn.addEventListener('touchmove', function (e) {
     e.preventDefault();
-    goBack(false);
+    if (!e.touches.length) return;
+    var t = e.touches[0], dx = t.clientX - startX, dy = t.clientY - startY;
+    if (Math.abs(dx) > 7 || Math.abs(dy) > 7) {
+      moved = true;
+      if (!isDragging) clearTimeout(pressTimer);
+    }
+    if (isDragging) {
+      if (window.getSelection) window.getSelection().removeAllRanges();
+      applyPos(originX + dx, originY + dy, false);
+    }
   }, { passive: false });
 
+  function endBtn(e) {
+    if (e) e.preventDefault();
+    clearTimeout(pressTimer);
+    if (isDragging) {
+      isDragging = false;
+      lockSel(false);
+      btn.style.transform = 'scale(1)';
+      var pos = applyPos(parseFloat(btn.style.left), parseFloat(btn.style.top), true);
+      try { localStorage.setItem(KEY, JSON.stringify(pos)); } catch (err) {}
+      return;
+    }
+    if (moved) return;
+
+    tapCount += 1;
+    clearTimeout(tapTimer);
+    if (tapCount >= 3) {
+      tapCount = 0;
+      try { localStorage.removeItem(KEY); } catch (err) {}
+      var def = getDefaultPos();
+      applyPos(def.x, def.y, true);
+      return;
+    }
+    tapTimer = setTimeout(function () {
+      if (tapCount === 1) goBack(false);
+      tapCount = 0;
+    }, 280);
+  }
+
+  btn.addEventListener('touchend', endBtn, { passive: false });
   btn.addEventListener('touchcancel', function () {
-    going = false; styleGlow(btn, false);
+    clearTimeout(pressTimer);
+    isDragging = false;
+    lockSel(false);
+    btn.style.transform = 'scale(1)';
+    going = false;
+    styleGlow(btn, false);
   });
 
   var gX = 0, gY = 0, gActive = false;
@@ -534,6 +639,10 @@ ol.steps .em{color:var(--accent);font-weight:700}
   document.addEventListener('touchcancel', function () {
     gActive = false; hidePill();
   }, { passive: true });
+
+  window.addEventListener('resize', function () {
+    applyPos(parseFloat(btn.style.left), parseFloat(btn.style.top), false);
+  });
 
   function mount() {
     if (document.body) {
