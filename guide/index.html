@@ -200,20 +200,30 @@ function renderGuide(){
   $('capStep').textContent='STEP '+(i+1)+' / '+g.count;
   $('capText').innerHTML=g.steps[i]||'';
   $('pageNum').textContent=(i+1)+' / '+g.count;
-  const first=i<=0,last=i>=g.count-1;
+  const ORDER=['ios','naver','sc'];
+  const si=ORDER.indexOf(state.set);
+  const first=si<=0&&i<=0,last=si>=ORDER.length-1&&i>=g.count-1;
   const pb=$('prevBtn'),nb=$('nextBtn');
   pb.disabled=first;pb.setAttribute('aria-disabled',String(first));
-  nb.textContent=last?'✓ 완료':'다음 ▶';
-  nb.setAttribute('aria-label',last?'가이드 완료':'다음');
+  nb.textContent=last?'✓ 완료':(i>=g.count-1?'다음 단계 ▶':'다음 ▶');
+  nb.setAttribute('aria-label',last?'가이드 완료':(i>=g.count-1?'다음 단계':'다음'));
   nb.classList.toggle('done',last);
-  $('hint').textContent=last?'마지막 단계예요 · [✓ 완료]를 누르면 가이드가 끝나요':'따라 한 뒤 [다음 ▶] 누르면 한 장씩 넘어가요 (좌우 스와이프도 OK)';
+  $('hint').textContent=last?'마지막 단계예요 · [✓ 완료]를 누르면 가이드가 끝나요':(i>=g.count-1?'다음 버튼으로 바로 다음 단계로 이어져요':'따라 한 뒤 [다음 ▶] 누르면 한 장씩 넘어가요 (좌우 스와이프도 OK)');
   document.querySelectorAll('.set-tab').forEach(b=>{const on=b.dataset.set===state.set;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));});
   if($('zoomBd').classList.contains('open'))renderZoom();
 }
 function step(d){
-  const g=cur();const n=state.idx+d;
-  if(n<0)return;
-  if(n>=g.count){finishGuide();return;}
+  const ORDER=['ios','naver','sc'];
+  const g=cur();const n=state.idx+d;const si=ORDER.indexOf(state.set);
+  if(n<0){
+    if(si>0){const ps=ORDER[si-1];state.set=ps;state.idx=GUIDE_SETS[ps].count-1;renderGuide();toast(TITLES[ps]);}
+    return;
+  }
+  if(n>=g.count){
+    if(si<ORDER.length-1){const ns=ORDER[si+1];state.set=ns;state.idx=0;renderGuide();toast(TITLES[ns]);}
+    else{finishGuide();}
+    return;
+  }
   state.idx=n;renderGuide();
 }
 function finishGuide(){
@@ -252,7 +262,7 @@ $('zoomX').addEventListener('click',closeZoom);
 $('zoomClose').addEventListener('click',closeZoom);
 $('zoomMode').addEventListener('click',()=>{state.zoomFull=!state.zoomFull;renderZoom();});
 $('zoomPrev').addEventListener('click',()=>step(-1));
-$('zoomNext').addEventListener('click',()=>{const g=cur();if(state.idx>=g.count-1){closeZoom();finishGuide();return;}step(1);});
+$('zoomNext').addEventListener('click',()=>{const ORDER=['ios','naver','sc'];const g=cur();if(state.set===ORDER[ORDER.length-1]&&state.idx>=g.count-1){closeZoom();finishGuide();return;}step(1);});
 $('zoomBd').addEventListener('click',e=>{if(e.target===$('zoomBd'))closeZoom();});
 $('jumpNaver').addEventListener('click',()=>{showDev('iphone');switchSet('naver',0);window.scrollTo({top:0,behavior:'smooth'});toast('🔑 네이버 설정 4장을 열었어요');setTimeout(()=>{$('stage').scrollIntoView({behavior:'smooth',block:'center'});},60);});
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeZoom();else if(state.dev==='iphone'&&!$('zoomBd').classList.contains('open')){if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);}});
