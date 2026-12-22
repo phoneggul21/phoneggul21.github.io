@@ -75,8 +75,8 @@ h1 span{color:var(--gold)}
 .zoom-head{width:100%;max-width:400px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 #zoomTitle{font-size:14px;font-weight:800;color:#fef9c3}
 .x-btn{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
-.zoom-box{width:100%;max-width:400px;overflow:auto;-webkit-overflow-scrolling:touch;max-height:66dvh;text-align:center;padding:4px 0}
-.zoom-frame{margin:0 auto;width:330px;max-width:none;border-radius:16px;border:1.5px solid rgba(253,230,138,.55);background-repeat:no-repeat;background-color:#0b0e15;box-shadow:0 12px 36px rgba(0,0,0,.65)}
+.zoom-box{width:100%;max-width:400px;overflow:auto;-webkit-overflow-scrolling:touch;max-height:calc(100dvh - 188px);text-align:center;padding:4px 0;display:flex;flex-direction:column;align-items:center}
+.zoom-frame{margin:0 auto;height:calc(100dvh - 262px);max-height:600px;width:auto;max-width:100%;border-radius:16px;border:1.5px solid rgba(253,230,138,.55);background-repeat:no-repeat;background-color:#0b0e15;box-shadow:0 12px 36px rgba(0,0,0,.65);flex:0 0 auto}
 .zoom-full{display:block;max-width:none;width:100%;min-width:320px;height:auto;border-radius:12px;border:1px solid rgba(253,230,138,.35);margin:0 auto}
 .zoom-cap{margin:8px auto 0;max-width:340px;padding:9px 12px;border-radius:13px;background:rgba(20,25,36,.96);border:1.5px solid rgba(232,193,98,.48);font-size:13px;font-weight:600;line-height:1.45;color:#f1f5f9}
 .zoom-cap b{color:var(--gold)}
