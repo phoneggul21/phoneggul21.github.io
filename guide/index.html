@@ -151,9 +151,9 @@ h1 span{color:var(--gold)}
       <div class="gd-step"><span class="gd-num">4</span><h3>📨 전달 규칙 1개 생성</h3></div>
       <div class="gd-desc">
         <ul>
-          <li><b>보낸 사람 필터</b>에 카드사 <b>승인·취소 발신 번호를 모두</b> 추가해요. (예: <code>15XX-XXXX</code> — 본인 결제 문자에 찍힌 발신 번호 그대로)</li>
-          <li>보내는 내용에 <b>문자 본문 포함</b>을 켜요.</li>
-          <li>받는 메일은 내 네이버 메일로! SMTP <code>smtp.naver.com</code><button type="button" class="copy-btn" data-copy="smtp.naver.com" aria-label="smtp.naver.com 복사">복사</button>, 포트 <code>465</code><button type="button" class="copy-btn" data-copy="465" aria-label="465 복사">복사</button>/<code>587</code>, <b>SSL/TLS</b> 설정.</li>
+          <li><b>SMS Forwarder 기준</b>: 대시보드 <b>[+]</b> → <b>Only matching messages</b> → <b>Who sent it</b>(보낸 사람)에 카드사 <b>승인·취소 발신 번호 모두</b> 추가 (예: <code>15XX-XXXX</code>).</li>
+          <li><b>Next → + Add destination → Email</b> 선택, 보내는 내용에 <b>문자 본문 포함</b>을 켜요.</li>
+          <li>앱 이메일 설정에서 SMTP <code>smtp.naver.com</code><button type="button" class="copy-btn" data-copy="smtp.naver.com" aria-label="smtp.naver.com 복사">복사</button>, 포트 <code>587</code><button type="button" class="copy-btn" data-copy="587" aria-label="587 복사">복사</button>(TLS 권장) 또는 <code>465</code><button type="button" class="copy-btn" data-copy="465" aria-label="465 복사">복사</button>(SSL), 계정=네이버 메일 주소, 암호=<b>앱 비밀번호</b>로 설정해요.</li>
           <li>제목 앞에 <code>[카드결제]</code><button type="button" class="copy-btn" data-copy="[카드결제]" aria-label="[카드결제] 복사">복사</button> 프리픽스를 붙이면 알아보기 쉬워요.</li>
           <li><b>테스트 문자 1건</b>을 보내 확인한 뒤, 피클에게 <b>“메일 감시(5분) 켜줘”</b>라고 요청하면 끝!</li>
         </ul>
