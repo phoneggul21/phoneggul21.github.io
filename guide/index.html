@@ -18,8 +18,9 @@ body{margin:0;min-height:100svh;background:var(--bg);color:var(--text);font-fami
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 14% 4%,rgba(255,255,255,.10),transparent 46%),radial-gradient(circle at 88% 18%,rgba(253,230,138,.07),transparent 44%),radial-gradient(circle at 50% 92%,rgba(255,255,255,.045),transparent 52%)}
 .wrap{position:relative;z-index:1;max-width:430px;margin:0 auto;padding:14px 14px calc(26px + env(safe-area-inset-bottom))}
 .top{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-.brand{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;text-decoration:none;color:var(--gold);font-size:12.5px;font-weight:800;padding:4px 9px 4px 4px;border-radius:999px;border:1px solid var(--line-gold);background:rgba(212,166,74,.14)}
-.brand img{width:23px;height:23px;border-radius:50%;object-fit:contain;display:block}
+.brand{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;max-width:100%;text-decoration:none;color:var(--gold);font-size:12.5px;font-weight:800;line-height:1.2;padding:4px 11px 4px 4px;border-radius:999px;border:1px solid var(--line-gold);background:rgba(212,166,74,.14);white-space:nowrap}
+.brand img{flex:0 0 auto;width:23px;height:23px;border-radius:50%;object-fit:contain;display:block}
+.brand .go{color:var(--gold-2);font-weight:900;margin-left:-2px}
 h1{margin:2px 0 0;font-size:clamp(15px,4.6vw,18px);line-height:1.3;font-weight:900;letter-spacing:-.03em;color:#fff;white-space:nowrap}
 h1 span{color:var(--gold)}
 .sub{margin:0;font-size:12px;color:var(--sub)}
@@ -95,7 +96,7 @@ h1 span{color:var(--gold)}
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="https://phoneggul21.github.io/"><img src="phoneggul-logo.png" alt="">폰꿀팁</a>
+    <a class="brand" href="https://phoneggul21.github.io/" aria-label="폰꿀팁 자료실 가기"><img src="phoneggul-logo.png" alt="">폰꿀팁 자료실 가기 <span class="go" aria-hidden="true">›</span></a>
     <h1>💳 내 카드 혜택 비서 <span>설정 가이드</span></h1>
     <p class="sub">아이폰 그림 28장 · 갤럭시 4단계 텍스트 가이드</p>
   </header>
