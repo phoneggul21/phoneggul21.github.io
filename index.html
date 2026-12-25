@@ -133,6 +133,7 @@ h1 .hl{color:var(--accent)}
 }
 .btn.btn-yt:last-child{margin-bottom:0}
 .btn.btn-yt:active{background:rgba(239,68,68,.24);border-color:rgba(248,113,113,.55);box-shadow:none}
+.btn.btn-yt.yt-pending{opacity:.62;cursor:default;pointer-events:none;border-style:dashed;background:rgba(239,68,68,.08)}
 
 .guide-box{
   margin-top:10px;padding:10px 12px;border-radius:11px;
@@ -226,6 +227,7 @@ ol.steps .em{color:var(--accent);font-weight:700}
   <p class="sub">벨소리 파일 다운로드부터 사파리 확장 코드 1초 복사까지 한곳에 모았어요</p>
 
   <nav class="jump-bar" aria-label="영상별 바로가기">
+    <a class="jump-chip" href="#10" data-ep="10">🗣️ 손 안 대고 전화</a>
     <a class="jump-chip" href="#8" data-ep="8">⚡ 화면 번역</a>
     <a class="jump-chip" href="#7" data-ep="7">◀️ 뒤로가기</a>
     <a class="jump-chip" href="#6" data-ep="6">👂 실시간 듣기</a>
@@ -239,6 +241,28 @@ ol.steps .em{color:var(--accent);font-weight:700}
     <span>🧭</span>
     <span>유튜브 앱 안에서 열렸다면, 아래 버튼 이용 후 <b>오른쪽 아래 [나침반 아이콘]</b>을 눌러 사파리로 열어 주세요!</span>
   </div>
+
+  <section class="ep-card" id="card-10">
+    <div class="ep-head">
+      <span class="ep-badge">🗣️ 손 안 대고 전화 받고 끊기</span>
+    </div>
+    <h2 class="ep-title">아이폰 손 안 대고 전화 받고 끊기</h2>
+    <p class="ep-desc">"Siri야, 전화 받아"로 받고 "Siri야, 전화 끊어"로 끊는 손 안 대고 통화하기</p>
+    <div class="btn btn-yt yt-pending" role="note" aria-disabled="true" aria-label="유튜브 쇼츠 19:00 공개 예정">
+      <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
+      <span>유튜브 쇼츠 · 오늘 19:00 공개 예정</span>
+    </div>
+    <div class="guide-box" aria-label="손 안 대고 전화 받고 끊기 설정 방법">
+      <p class="g-row"><b>• 설정 1 (받기)</b>: <b>설정</b> → <b>Siri</b> → <b>요청</b> → <b>"Siri야"</b> 켜기 → <b>"Siri야, 전화 받아"</b> <span class="g-note">(자동으로 스피커폰 연결)</span></p>
+      <p class="g-row"><b>• 설정 2 (끊기)</b>: <b>설정</b> → <b>손쉬운 사용</b> → <b>Siri</b> → <b>통화 종료</b> 켜기 → <b>"Siri야, 전화 끊어"</b></p>
+      <p class="g-row"><span class="g-note">• 주의: ① 끊을 때 <b>"Siri야, 전화 끊어"</b>는 상대방에게도 들려요. ② 에이닷 등 통신사 전화 앱은 받기만 되고 끊기는 건 안 돼요 (아이폰 기본 <b>'전화'</b> 앱 전용).</span></p>
+    </div>
+    <div class="related-row" aria-label="같이 쓰면 좋은 꿀팁">
+      <span class="related-label">같이 쓰면 좋은 꿀팁</span>
+      <a class="related-chip" href="#4" data-ep="4" data-from="10">📞 긴급 예외</a>
+      <a class="related-chip" href="#5" data-ep="5" data-from="10">🔕 무음 벨소리</a>
+    </div>
+  </section>
 
   <section class="ep-card" id="card-8">
     <div class="ep-head">
@@ -887,8 +911,8 @@ ol.steps .em{color:var(--accent);font-weight:700}
     });
   });
 
-  var hashMatch = (location.hash || '').match(/^#(?:card-)?([13-8])$/);
-  var queryMatch = (location.search || '').match(/[?&]ep=([13-8])\b/);
+  var hashMatch = (location.hash || '').match(/^#(?:card-)?(10|[13-8])$/);
+  var queryMatch = (location.search || '').match(/[?&]ep=(10|[13-8])\b/);
   var targetEp = hashMatch ? hashMatch[1] : (queryMatch ? queryMatch[1] : null);
   if (targetEp) {
     var card = document.getElementById('card-' + targetEp);
