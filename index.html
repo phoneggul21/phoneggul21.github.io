@@ -226,6 +226,7 @@ ol.steps .em{color:var(--accent);font-weight:700}
   <p class="sub">벨소리 파일 다운로드부터 사파리 확장 코드 1초 복사까지 한곳에 모았어요</p>
 
   <nav class="jump-bar" aria-label="영상별 바로가기">
+    <a class="jump-chip" href="#11" data-ep="11">💳 카드 혜택 비서</a>
     <a class="jump-chip" href="#10" data-ep="10">🗣️ 손 안 대고 전화</a>
     <a class="jump-chip" href="#8" data-ep="8">⚡ 화면 번역</a>
     <a class="jump-chip" href="#7" data-ep="7">◀️ 뒤로가기</a>
@@ -240,6 +241,25 @@ ol.steps .em{color:var(--accent);font-weight:700}
     <span>🧭</span>
     <span>유튜브 앱 안에서 열렸다면, 아래 버튼 이용 후 <b>오른쪽 아래 [나침반 아이콘]</b>을 눌러 사파리로 열어 주세요!</span>
   </div>
+
+  <section class="ep-card" id="card-11">
+    <div class="ep-head">
+      <span class="ep-badge">💳 카드 혜택 비서</span>
+    </div>
+    <h2 class="ep-title">카드 문자 올 때마다 자동 가계부! 피클 AI + 아이폰 단축어·갤럭시 설정법</h2>
+    <p class="ep-desc">카드 결제·취소 문자를 피클 AI가 읽어서 [카드 혜택 비서]에 기록·실적·할인까지 자동으로 정리해 줘요 (아이폰 단축어 · 갤럭시 루틴)</p>
+    <a class="btn btn-yt yt-long-btn" href="https://www.youtube.com/watch?v=rN_iBbK3GoA" target="_blank" rel="noopener" data-ep="11" data-name="카드 혜택 비서">
+      <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
+      <span>유튜브 롱폼 영상 보기 (4:42)</span>
+    </a>
+    <a class="btn" href="https://phoneggul21.github.io/guide/" target="_blank" rel="noopener">
+      <span class="lbl">📖 그림 따라 하기 가이드 (아이폰 28장 · 갤럭시 4단계)</span>
+    </a>
+    <div class="related-row" aria-label="함께 보기">
+      <span class="related-label">함께 보기</span>
+      <a class="related-chip" href="https://youtube.com/shorts/xjg29yhWjQM" target="_blank" rel="noopener">9탄 예고 보기</a>
+    </div>
+  </section>
 
   <section class="ep-card" id="card-10">
     <div class="ep-head">
@@ -892,6 +912,16 @@ ol.steps .em{color:var(--accent);font-weight:700}
     });
   });
 
+  document.querySelectorAll('.yt-long-btn').forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (typeof gtag === 'function') {
+        var ep = el.getAttribute('data-ep') || '';
+        var tipName = el.getAttribute('data-name') || '';
+        gtag('event', 'click_youtube_long', { episode: 'ep' + ep, tip_name: tipName });
+      }
+    });
+  });
+
   document.querySelectorAll('.jump-chip, .related-chip').forEach(function (chip) {
     chip.addEventListener('click', function (e) {
       var ep = chip.getAttribute('data-ep') || (chip.getAttribute('href') || '').replace('#', '').replace('card-', '');
@@ -910,8 +940,8 @@ ol.steps .em{color:var(--accent);font-weight:700}
     });
   });
 
-  var hashMatch = (location.hash || '').match(/^#(?:card-)?(10|[13-8])$/);
-  var queryMatch = (location.search || '').match(/[?&]ep=(10|[13-8])\b/);
+  var hashMatch = (location.hash || '').match(/^#(?:card-)?(10|11|[13-8])$/);
+  var queryMatch = (location.search || '').match(/[?&]ep=(10|11|[13-8])\b/);
   var targetEp = hashMatch ? hashMatch[1] : (queryMatch ? queryMatch[1] : null);
   if (targetEp) {
     var card = document.getElementById('card-' + targetEp);
