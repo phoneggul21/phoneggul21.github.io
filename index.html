@@ -138,6 +138,7 @@ h1 .hl{color:var(--accent)}
 }
 .btn.btn-yt:last-child{margin-bottom:0}
 .btn.btn-yt:active{background:rgba(239,68,68,.24);border-color:rgba(248,113,113,.55);box-shadow:none}
+.btn.btn-yt.yt-pending{opacity:.62;cursor:default;pointer-events:none;border-style:dashed;background:rgba(239,68,68,.08)}
 .btn.btn-guide{
   background:linear-gradient(180deg,#c9b8ff,#a78bfa 62%,#8b5cf6);color:#1a0f3d;
   box-shadow:0 6px 16px rgba(139,92,246,.28), inset 0 1px 0 rgba(255,255,255,.5);letter-spacing:-.02em;
@@ -259,6 +260,7 @@ ol.steps .em{color:var(--accent);font-weight:700}
   <p class="sub">벨소리 파일 다운로드부터 사파리 확장 코드 1초 복사까지 한곳에 모았어요</p>
 
   <nav class="jump-bar" aria-label="영상별 바로가기">
+    <a class="jump-chip" href="#12" data-ep="12">🔊 소리 터짐 방지</a>
     <a class="jump-chip" href="#11" data-ep="11">💳 카드 혜택 비서</a>
     <a class="jump-chip" href="#10" data-ep="10">🗣️ 손 안 대고 전화</a>
     <a class="jump-chip" href="#8" data-ep="8">⚡ 화면 번역</a>
@@ -274,6 +276,30 @@ ol.steps .em{color:var(--accent);font-weight:700}
     <span>🧭</span>
     <span>유튜브 앱 안에서 열렸다면, 아래 버튼 이용 후 <b>오른쪽 아래 [나침반 아이콘]</b>을 눌러 사파리로 열어 주세요!</span>
   </div>
+
+  <section class="ep-card" id="card-12">
+    <div class="ep-head">
+      <span class="ep-badge">🔊 유튜브·인스타 소리 터짐 방지</span>
+    </div>
+    <h2 class="ep-title">유튜브·인스타 소리 터짐 방지 (에어팟 예외)</h2>
+    <p class="ep-desc">유튜브·인스타 열 때 갑자기 터지는 소리, 미디어 음량을 0%로 낮췄다가 닫으면 원래대로 복구해요 (에어팟은 예외)</p>
+    <div class="btn btn-yt yt-pending" role="note" aria-disabled="true" aria-label="유튜브 쇼츠 오늘 21:00 공개 예정">
+      <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
+      <span>유튜브 쇼츠 · 오늘 21:00 공개 예정</span>
+    </div>
+    <div class="shortcut-grid">
+      <a class="btn btn-shortcut" href="https://www.icloud.com/shortcuts/311d78470e584d1e89d94c2c09ac4023" target="_blank" rel="noopener" data-ep="11" data-name="열릴 때 0% 단축어">
+        <span class="lbl">📲 열릴 때 0%</span>
+      </a>
+      <a class="btn btn-shortcut" href="https://www.icloud.com/shortcuts/b5cb6ad466b64f349a8f846fd94e9d8e" target="_blank" rel="noopener" data-ep="11" data-name="닫힐 때 복구 단축어">
+        <span class="lbl">📲 닫힐 때 복구</span>
+      </a>
+    </div>
+    <p class="btn-note shortcut-note">무료 'Actions' 앱(iOS 26 이상) 설치·1회 실행 필수 · 안 뜨면 재부팅 · 추가 후 [자동화 ON · 알리기 OFF] · 원하는 앱 [+] 추가</p>
+    <div class="guide-box" aria-label="갤럭시 모드 및 루틴 설정 방법">
+      <p class="g-row"><b>• 갤럭시 (모드 및 루틴)</b>: <b>설정</b> → <b>모드 및 루틴</b> → <b>앱 열림</b>(유튜브·인스타·틱톡·스레드) → <b>미디어 음량 0%</b> <span class="g-note">(닫으면 자동 복구)</span></p>
+    </div>
+  </section>
 
   <section class="ep-card" id="card-11">
     <div class="ep-head">
@@ -1021,8 +1047,8 @@ ol.steps .em{color:var(--accent);font-weight:700}
     });
   });
 
-  var hashMatch = (location.hash || '').match(/^#(?:card-)?(10|11|[13-8])$/);
-  var queryMatch = (location.search || '').match(/[?&]ep=(10|11|[13-8])\b/);
+  var hashMatch = (location.hash || '').match(/^#(?:card-)?(10|11|12|[13-8])$/);
+  var queryMatch = (location.search || '').match(/[?&]ep=(10|11|12|[13-8])\b/);
   var targetEp = hashMatch ? hashMatch[1] : (queryMatch ? queryMatch[1] : null);
   if (targetEp) {
     var card = document.getElementById('card-' + targetEp);
