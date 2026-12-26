@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090d">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<title>무음 벨소리 설정 가이드 · 폰뚝딱</title>
+<meta name="description" content="차단 없이 특정 사람 전화·문자만 조용히 — 아이폰 연락처 벨소리·메시지 수신음 무음 설정 가이드, 그림 10장 따라 하기. 폰뚝딱(@phoneggul21)">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,a,.stage{touch-action:manipulation}
+button{-webkit-user-select:none;user-select:none}
+:root{color-scheme:dark;--bg:#08090d;--panel:#13161f;--panel-2:#171a24;--text:#f8fafc;--sub:#a6b0c0;--gold:#fde68a;--gold-2:#fef3c7;--gold-deep:#d4a64a;--line:rgba(255,255,255,.12);--line-gold:rgba(244,213,122,.55);--mint:#5eead4}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--text);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 14% 4%,rgba(255,255,255,.10),transparent 46%),radial-gradient(circle at 88% 18%,rgba(253,230,138,.07),transparent 44%),radial-gradient(circle at 50% 92%,rgba(255,255,255,.045),transparent 52%)}
+.wrap{position:relative;z-index:1;max-width:430px;margin:0 auto;padding:14px 14px calc(26px + env(safe-area-inset-bottom))}
+.top{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.brand{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;max-width:100%;text-decoration:none;color:var(--gold);font-size:12.5px;font-weight:800;line-height:1.2;padding:4px 11px 4px 4px;border-radius:999px;border:1px solid var(--line-gold);background:rgba(212,166,74,.14);white-space:nowrap}
+.brand img{flex:0 0 auto;width:23px;height:23px;border-radius:50%;object-fit:contain;display:block}
+.brand .go{color:var(--gold-2);font-weight:900;margin-left:-2px}
+h1{margin:2px 0 0;font-size:clamp(15px,4.6vw,18px);line-height:1.3;font-weight:900;letter-spacing:-.03em;color:#fff;white-space:nowrap}
+h1 span{color:var(--gold)}
+.sub{margin:0;font-size:12px;color:var(--sub)}
+.sum-card{background:rgba(255,255,255,.04);border:1px solid rgba(253,230,138,.18);border-radius:14px;padding:11px 13px;margin-bottom:11px}
+.sum-card h2{margin:0 0 8px;font-size:13px;font-weight:900;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;color:#fef3c7}
+.sum-card h2 .n{font-size:10.5px;color:#1a1305;background:linear-gradient(135deg,#fde68a,#d4a64a);border-radius:999px;padding:2px 8px;font-weight:900;letter-spacing:.02em}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 0 27px;margin:0 0 8px;font-size:12.5px;line-height:1.55;color:#dbe4f0;letter-spacing:-.01em}
+.steps li:last-child{margin-bottom:0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#1a1305;background:linear-gradient(135deg,#fde68a,#d4a64a);box-shadow:0 2px 8px rgba(212,166,74,.3)}
+.steps b{color:#fff;font-weight:800}
+.steps .em{color:var(--gold);font-weight:800}
+.guide-card{background:rgba(19,22,31,.92);border:1px solid rgba(232,193,98,.34);border-radius:18px;padding:12px 12px 13px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+#gdTitle{font-size:14px;font-weight:800;color:#fef9c3}
+#gdStepBadge{font-size:10.5px;font-weight:800;color:var(--gold);padding:2px 8px;border-radius:999px;border:1px solid rgba(244,213,122,.5);background:rgba(212,166,74,.16);white-space:nowrap}
+.stage{margin:0 auto;border-radius:14px;background-color:#0b0e15;background-repeat:no-repeat;border:1.5px solid rgba(253,230,138,.45);box-shadow:0 12px 36px rgba(0,0,0,.65);cursor:zoom-in;position:relative;max-width:100%}
+.stage::after{content:"🔍 누르면 확대";position:absolute;right:8px;bottom:8px;font-size:10px;font-weight:800;color:#fef9c3;background:rgba(8,9,13,.78);border:1px solid rgba(244,213,122,.5);border-radius:999px;padding:3px 8px;pointer-events:none}
+.cap{width:100%;margin-top:10px;padding:11px 14px;border-radius:16px;background:rgba(20,25,36,.96);border:1.5px solid rgba(232,193,98,.48);text-align:center;font-size:14.5px;font-weight:600;line-height:1.45;color:#f1f5f9}
+.cap b{color:var(--gold);font-weight:800}
+.cap a{color:var(--gold-2);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.cap .step{display:block;font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.6px;margin-bottom:4px}
+.nav{display:flex;align-items:center;gap:10px;margin-top:10px}
+.nav button{flex:1;min-height:46px;padding:11px 0;border-radius:12px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;color:#e2e8f0;background:rgba(30,41,59,.92);border:1px solid rgba(148,163,184,.38)}
+#prevBtn:disabled{opacity:.32;cursor:default;pointer-events:none}
+#nextBtn{color:#fde68a;background:rgba(212,166,74,.22);border:1px solid rgba(244,213,122,.88)}
+#nextBtn.done{color:#ecfdf5;background:linear-gradient(135deg,rgba(16,185,129,.86),rgba(5,150,105,.68));border-color:rgba(110,231,183,.58);box-shadow:0 2px 12px rgba(16,185,129,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+#pageNum{min-width:58px;text-align:center;font-size:14px;font-weight:800;color:var(--gold)}
+.hint{font-size:11px;color:#94a3b8;margin-top:9px;text-align:center}
+.foot{margin-top:16px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.foot a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;text-decoration:none;font-size:12.5px;font-weight:800;color:#fef3c7;background:rgba(253,230,138,.12);border:1px solid rgba(253,230,138,.34)}
+.foot a.primary{background:rgba(212,166,74,.24);border-color:rgba(244,213,122,.85);color:#fde68a}
+.foot a.yt-short{color:#fecaca;background:rgba(239,68,68,.16);border:1px solid rgba(248,113,113,.42);min-height:48px;font-size:13.5px}
+.foot a.yt-short:active{background:rgba(239,68,68,.24);border-color:rgba(248,113,113,.6)}
+.foot .yt-svg{width:17px;height:17px;flex:0 0 auto;display:block}
+.foot .copy{text-align:center;font-size:10.5px;color:#64748b;margin-top:4px}
+#zoomBd{display:none;position:fixed;inset:0;z-index:1000;background:rgba(7,9,14,.985);backdrop-filter:blur(14px);flex-direction:column;align-items:center;justify-content:center;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
+#zoomBd.open{display:flex}
+.zoom-head{width:100%;max-width:400px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#zoomTitle{font-size:14px;font-weight:800;color:#fef9c3}
+.x-btn{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.zoom-box{width:100%;max-width:400px;overflow:auto;-webkit-overflow-scrolling:touch;max-height:calc(100svh - 188px);text-align:center;padding:4px 0;display:flex;flex-direction:column;align-items:center}
+.zoom-frame{margin:0 auto;height:calc(100svh - 262px);max-height:600px;width:auto;max-width:100%;border-radius:16px;border:1.5px solid rgba(253,230,138,.55);background-repeat:no-repeat;background-color:#0b0e15;box-shadow:0 12px 36px rgba(0,0,0,.65);flex:0 0 auto}
+.zoom-full{display:block;max-width:none;width:100%;min-width:320px;height:auto;border-radius:12px;border:1px solid rgba(253,230,138,.35);margin:0 auto}
+.zoom-cap{margin:8px auto 0;max-width:340px;padding:9px 12px;border-radius:13px;background:rgba(20,25,36,.96);border:1.5px solid rgba(232,193,98,.48);font-size:13px;font-weight:600;line-height:1.45;color:#f1f5f9}
+.zoom-cap b{color:var(--gold)}
+.zoom-foot{width:100%;max-width:400px;display:flex;gap:8px;margin-top:10px}
+.zoom-foot button{flex:1;min-height:46px;border-radius:12px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;color:#e2e8f0;background:rgba(30,41,59,.92);border:1px solid rgba(148,163,184,.38)}
+.zoom-foot #zoomMode{color:#fde68a;background:rgba(212,166,74,.22);border:1px solid rgba(244,213,122,.88)}
+.zoom-step{width:100%;max-width:400px;display:flex;align-items:center;gap:10px;margin-top:8px}
+.zoom-step button{flex:1;min-height:44px;border-radius:11px;font-family:inherit;font-size:12.5px;font-weight:800;color:#fde68a;background:rgba(212,166,74,.16);border:1px solid rgba(244,213,122,.5);cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:1200;padding:11px 18px;border-radius:999px;background:rgba(15,18,28,.97);border:1px solid rgba(253,230,138,.6);color:#fef9c3;font-size:12.5px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.2s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:359px){.cap{font-size:13.5px}.wrap{padding-left:10px;padding-right:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://phoneggul21.github.io/" aria-label="폰뚝딱 자료실 가기"><img src="../phoneggul-logo.png" alt="">폰뚝딱 자료실 가기 <span class="go" aria-hidden="true">›</span></a>
+    <h1>🔕 무음 벨소리 <span>설정 가이드</span></h1>
+    <p class="sub">특정 번호만 조용히 · 그림 10장 따라 하기</p>
+  </header>
+
+  <div class="sum-card">
+    <h2><span class="n">STEP</span> 무음 벨소리 이렇게 설정해요</h2>
+    <ol class="steps">
+      <li><b>연락처</b>에서 그 사람 → <b>[편집]</b> → <b>[벨소리 기본 설정]</b> → <b>[햅틱]</b> <span class="em">없음</span></li>
+      <li>벨소리 <b>[무음]</b> 선택 → 오른쪽 위 <b>[✓]</b> <span class="em">(사운드: 무음 / 진동: 없음)</span></li>
+      <li><b>[메시지 수신음 기본 설정]</b>도 똑같이 <b>[햅틱]</b> 없음 → <b>[없음]</b> → <b>[✓]</b></li>
+    </ol>
+  </div>
+
+  <div class="guide-card">
+    <div class="guide-head"><span id="gdTitle">🔕 무음 벨소리 설정</span><span id="gdStepBadge">10컷</span></div>
+    <div class="stage" id="stage" role="button" tabindex="0" aria-label="눌러서 크게 보기"></div>
+    <div class="cap" id="cap"><span class="step" id="capStep">STEP 1 / 10</span><span id="capText"></span></div>
+    <div class="nav">
+      <button type="button" id="prevBtn" aria-label="이전 단계">◀ 이전</button>
+      <div id="pageNum">1 / 10</div>
+      <button type="button" id="nextBtn" aria-label="다음 단계">다음 ▶</button>
+    </div>
+    <div class="hint" id="hint">따라 한 뒤 [다음 ▶] 누르면 한 장씩 넘어가요 (좌우 스와이프도 OK)</div>
+  </div>
+
+  <div class="foot">
+    <a class="yt-short" href="https://youtube.com/shorts/0kkDo1cs5V4" target="_blank" rel="noopener">
+      <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
+      <span>유튜브 쇼츠 다시보기</span>
+    </a>
+    <a class="primary" href="https://www.youtube.com/@phoneggul21" target="_blank" rel="noopener">▶️ 폰뚝딱 유튜브 바로가기</a>
+    <a href="https://phoneggul21.github.io/">📱 폰뚝딱 자료 모음으로 돌아가기</a>
+    <div class="copy">폰뚝딱 · @phoneggul21</div>
+  </div>
+</div>
+
+<div id="zoomBd" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="zoomTitle">
+  <div class="zoom-head"><div id="zoomTitle">확대 보기</div><button type="button" class="x-btn" id="zoomX" aria-label="닫기">✕</button></div>
+  <div class="zoom-box" id="zoomBox"></div>
+  <div class="zoom-step" id="zoomStep"><button type="button" id="zoomPrev">◀ 이전</button><div id="zoomPage" style="min-width:58px;text-align:center;font-size:14px;font-weight:800;color:#fde68a">1 / 10</div><button type="button" id="zoomNext">다음 ▶</button></div>
+  <div class="zoom-foot"><button type="button" id="zoomMode">전체 한눈에 보기</button><button type="button" id="zoomClose">닫기</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const GUIDE={"file":"sheet-ep5.jpg?v=f2d9e99","cols":5,"rows":2,"count":10,"cw":800,"ch":840,"steps":["<b>연락처</b>에서 그 사람(<b>팀장님</b>) 화면에서<br>오른쪽 위 <b>[편집]</b>을 터치해요.","아래로 내려 <b>[벨소리 기본 설정]</b>을 터치해요.","<b>[햅틱]</b>을 터치해요.","햅틱에서 <b>[없음]</b>을 선택해요.","① 햅틱 <b>[없음]</b> 확인 → ② 벨소리 <b>[무음]</b> 선택 →<br>③ 오른쪽 위 <b>[✓]</b>를 눌러요.","벨소리가 <b>사운드: 무음 · 진동: 없음</b>으로 바뀌었으면<br><b>[메시지 수신음 기본 설정]</b>을 터치해요.","<b>[햅틱]</b>을 터치해요.","햅틱에서 <b>[없음]</b>을 선택해요.","① 햅틱 <b>[없음]</b> 확인 → ② 알림 소리 <b>[없음]</b> 선택 →<br>③ 오른쪽 위 <b>[✓]</b>를 눌러요.","벨소리 <b>무음 · 진동 없음</b>, 메시지 수신음 <b>없음 · 진동 없음</b>이면 끝!<br>이제 이 번호는 차단 없이 조용해요."]};
+const TITLE="🔕 무음 벨소리 설정";
+const state={idx:0,zoom:false,zoomFull:false};
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),1900);}
+function cur(){return GUIDE;}
+function pos(g,i){const col=i%g.cols,row=Math.floor(i/g.cols);return [g.cols>1?col/(g.cols-1)*100:0,g.rows>1?row/(g.rows-1)*100:0];}
+function renderGuide(){
+  const g=cur(),i=Math.max(0,Math.min(g.count-1,state.idx));state.idx=i;
+  const [px,py]=pos(g,i);
+  const st=$('stage');
+  const h=Math.min(Math.round(window.innerHeight*.56),Math.round(340*g.ch/g.cw));
+  st.style.height=h+'px';st.style.aspectRatio=g.cw+'/'+g.ch;st.style.maxWidth='100%';
+  st.style.backgroundImage='url('+g.file+')';
+  st.style.backgroundSize=(g.cols*100)+'% '+(g.rows*100)+'%';
+  st.style.backgroundPosition=px+'% '+py+'%';
+  $('gdTitle').textContent=TITLE;
+  $('gdStepBadge').textContent=g.count+'컷';
+  $('capStep').textContent='STEP '+(i+1)+' / '+g.count;
+  $('capText').innerHTML=g.steps[i]||'';
+  $('pageNum').textContent=(i+1)+' / '+g.count;
+  const first=i<=0,last=i>=g.count-1;
+  const pb=$('prevBtn'),nb=$('nextBtn');
+  pb.disabled=first;pb.setAttribute('aria-disabled',String(first));
+  nb.textContent=last?'✓ 완료':'다음 ▶';
+  nb.setAttribute('aria-label',last?'가이드 완료':'다음');
+  nb.classList.toggle('done',last);
+  $('hint').textContent=last?'마지막 단계예요 · [✓ 완료]를 누르면 가이드가 끝나요':'따라 한 뒤 [다음 ▶] 누르면 한 장씩 넘어가요 (좌우 스와이프도 OK)';
+  if($('zoomBd').classList.contains('open'))renderZoom();
+}
+function step(d){
+  const g=cur();const n=state.idx+d;
+  if(n<0)return;
+  if(n>=g.count){finishGuide();return;}
+  state.idx=n;renderGuide();
+}
+function finishGuide(){
+  toast("🎉 무음 벨소리 설정 완료! 이제 이 번호는 조용해요");
+  state.idx=0;renderGuide();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderZoom(){
+  const g=cur(),i=state.idx,[px,py]=pos(g,i);
+  $('zoomTitle').textContent=state.zoomFull?('전체 시트 ('+g.count+'컷)'):('확대 보기 ('+(i+1)+'/'+g.count+')');
+  $('zoomMode').textContent=state.zoomFull?'1컷 크게 보기':'전체 한눈에 보기';
+  $('zoomBox').innerHTML=state.zoomFull
+    ?'<img class="zoom-full" src="'+g.file+'" alt="'+g.count+'컷 전체 가이드">'
+    :'<div class="zoom-frame" style="aspect-ratio:'+g.cw+'/'+g.ch+';background-image:url('+g.file+');background-size:'+(g.cols*100)+'% '+(g.rows*100)+'%;background-position:'+px+'% '+py+'%"></div><div class="zoom-cap"><b>STEP '+(i+1)+'/'+g.count+'</b> · '+(g.steps[i]||'')+'</div>';
+  $('zoomPage').textContent=(i+1)+' / '+g.count;
+  $('zoomStep').style.display=state.zoomFull?'none':'flex';
+}
+function openZoom(){state.zoomFull=false;renderZoom();$('zoomBd').classList.add('open');$('zoomBd').setAttribute('aria-hidden','false');}
+function closeZoom(){$('zoomBd').classList.remove('open');$('zoomBd').setAttribute('aria-hidden','true');}
+
+$('prevBtn').addEventListener('click',()=>step(-1));
+$('nextBtn').addEventListener('click',()=>step(1));
+$('stage').addEventListener('click',openZoom);
+$('stage').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openZoom();}});
+$('zoomX').addEventListener('click',closeZoom);
+$('zoomClose').addEventListener('click',closeZoom);
+$('zoomMode').addEventListener('click',()=>{state.zoomFull=!state.zoomFull;renderZoom();});
+$('zoomPrev').addEventListener('click',()=>step(-1));
+$('zoomNext').addEventListener('click',()=>{const g=cur();if(state.idx>=g.count-1){closeZoom();finishGuide();return;}step(1);});
+$('zoomBd').addEventListener('click',e=>{if(e.target===$('zoomBd'))closeZoom();});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeZoom();else if(!$('zoomBd').classList.contains('open')){if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);}});
+let tx=0,ty=0;
+$('stage').addEventListener('touchstart',e=>{if(e.touches.length===1){tx=e.touches[0].clientX;ty=e.touches[0].clientY;}},{passive:true});
+$('stage').addEventListener('touchend',e=>{const t=e.changedTouches&&e.changedTouches[0];if(!t)return;const dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);},{passive:true});
+window.addEventListener('resize',renderGuide);
+renderGuide();
+</script>
+</body>
+</html>
