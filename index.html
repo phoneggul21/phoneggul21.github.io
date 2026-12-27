@@ -138,6 +138,9 @@ h1 .hl{color:var(--accent)}
 }
 .btn.btn-yt:last-child{margin-bottom:0}
 .btn.btn-yt:active{background:rgba(239,68,68,.24);border-color:rgba(248,113,113,.55);box-shadow:none}
+.btn.btn-yt.yt-pending{opacity:.62;cursor:default;pointer-events:none;border-style:dashed;background:rgba(239,68,68,.08)}
+#card-1 .v2-notice{margin:3px 0 5px;font-size:12px;font-weight:700;line-height:1.45;color:#7dd8ff;letter-spacing:-.01em}
+#card-1 .v2-notice a{color:#bae6fd;font-weight:800;text-decoration:underline;text-underline-offset:2px}
 .btn.btn-guide{
   background:linear-gradient(180deg,#c9b8ff,#a78bfa 62%,#8b5cf6);color:#1a0f3d;
   box-shadow:0 6px 16px rgba(139,92,246,.28), inset 0 1px 0 rgba(255,255,255,.5);letter-spacing:-.02em;
@@ -259,6 +262,7 @@ ol.steps .em{color:var(--accent);font-weight:700}
   <p class="sub">벨소리 파일 다운로드부터 사파리 확장 코드 1초 복사까지 한곳에 모았어요</p>
 
   <nav class="jump-bar" aria-label="영상별 바로가기">
+    <a class="jump-chip" href="#13" data-ep="13">🚗 주차 위치 v2</a>
     <a class="jump-chip" href="#12" data-ep="12">🔊 소리 터짐 방지</a>
     <a class="jump-chip" href="#11" data-ep="11">💳 카드 혜택 비서</a>
     <a class="jump-chip" href="#10" data-ep="10">🗣️ 손 안 대고 전화</a>
@@ -275,6 +279,37 @@ ol.steps .em{color:var(--accent);font-weight:700}
     <span>🧭</span>
     <span>유튜브 앱 안에서 열렸다면, 아래 버튼 이용 후 <b>오른쪽 아래 [나침반 아이콘]</b>을 눌러 사파리로 열어 주세요!</span>
   </div>
+
+  <section class="ep-card" id="card-13">
+    <div class="ep-head">
+      <span class="ep-badge">🚗 주차 위치 자동 저장 v2</span>
+    </div>
+    <h2 class="ep-title">내 차 위치 자동 저장 + 탭 1번 지도 열기 (v2 파일형)</h2>
+    <p class="ep-desc">위젯·메모 색인 버그 없이 iCloud Drive → Shortcuts → 주차위치.txt로 0.5초 만에 바로 지도 열기!</p>
+    <div class="btn btn-yt yt-pending" role="note" aria-disabled="true" aria-label="유튜브 쇼츠 공개 예정">
+      <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
+      <span>유튜브 쇼츠 · 공개 예정</span>
+    </div>
+    <div class="shortcut-grid">
+      <a class="btn btn-shortcut" href="https://www.icloud.com/shortcuts/aaee7a05eec044d3bbfac91b1ec58e99" target="_blank" rel="noopener" data-ep="12" data-name="주차 위치 저장 단축어 v2">
+        <span class="lbl">📲 주차 위치 저장</span>
+      </a>
+      <a class="btn btn-shortcut" href="https://www.icloud.com/shortcuts/8ccc73ffad1d452998b4b02581af0d8f" target="_blank" rel="noopener" data-ep="12" data-name="주차 위치 열기 단축어 v2">
+        <span class="lbl">📲 주차 위치 열기</span>
+      </a>
+    </div>
+    <p class="btn-note shortcut-note">저장용·열기용 둘 다 처음 1번 직접 실행(▶)해서 허용 팝업을 [항상 허용]으로 눌러야 자동으로 작동해요</p>
+    <div class="guide-box" aria-label="주차 위치 v2 설정 방법">
+      <p class="g-row"><b>• 저장용</b>: 추가 후 <b>[자동화] ON</b> · <b>[알리기] OFF</b> <span class="g-note">(CarPlay 없으면 Bluetooth 트리거로 변경 가능)</span></p>
+      <p class="g-row"><b>• 필수</b>: 저장용·열기용 둘 다 처음 1번 직접 실행(▶)해서 허용 팝업을 <b>[항상 허용]</b>으로 눌러야 자동 작동</p>
+      <p class="g-row"><b>• 홈 화면 추가</b>: <b>[주차 위치 열기]</b> 꾹 → <b>공유</b> → <b>더 보기</b> → <b>홈 화면에 추가</b> → 오른쪽 위 <b>체크(✓)</b></p>
+      <p class="g-row"><b>• 팁</b>: 위젯보다 홈 화면 아이콘이 훨씬 빠름! <span class="g-note">(지하주차장은 GPS 오차 있을 수 있음)</span></p>
+    </div>
+    <div class="related-row" aria-label="같이 쓰면 좋은 꿀팁">
+      <span class="related-label">같이 쓰면 좋은 꿀팁</span>
+      <a class="related-chip" href="#1" data-ep="1" data-from="13">📍 주차위치 자동 저장</a>
+    </div>
+  </section>
 
   <section class="ep-card" id="card-12">
     <div class="ep-head">
@@ -525,6 +560,7 @@ ol.steps .em{color:var(--accent);font-weight:700}
       <span class="ep-badge">📍 주차위치 자동 저장</span>
     </div>
     <h2 class="ep-title">주차위치 자동 저장 단축어</h2>
+    <p class="v2-notice">※ 더 빠르고 안정적인 v2(저장+열기 세트)는 <a href="#card-13">#13번 카드</a> 참고!</p>
     <p class="ep-desc">차 내릴 때 블루투스 끊기면 현재 위치 자동 기록 (별도 코드 없이 단축어 앱에서 설정)</p>
     <a class="btn btn-yt yt-short-btn" href="https://youtube.com/shorts/EoFc-GNgl2A" target="_blank" rel="noopener" data-ep="1" data-name="주차위치">
       <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
@@ -1046,8 +1082,8 @@ ol.steps .em{color:var(--accent);font-weight:700}
     });
   });
 
-  var hashMatch = (location.hash || '').match(/^#(?:card-)?(10|11|12|[13-8])$/);
-  var queryMatch = (location.search || '').match(/[?&]ep=(10|11|12|[13-8])\b/);
+  var hashMatch = (location.hash || '').match(/^#(?:card-)?(13|10|11|12|[13-8])$/);
+  var queryMatch = (location.search || '').match(/[?&]ep=(13|10|11|12|[13-8])\b/);
   var targetEp = hashMatch ? hashMatch[1] : (queryMatch ? queryMatch[1] : null);
   if (targetEp) {
     var card = document.getElementById('card-' + targetEp);
