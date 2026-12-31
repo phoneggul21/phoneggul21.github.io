@@ -261,6 +261,7 @@ ol.steps .em{color:var(--accent);font-weight:700}
   <p class="sub">벨소리 파일 다운로드부터 사파리 확장 코드 1초 복사까지 한곳에 모았어요</p>
 
   <nav class="jump-bar" aria-label="영상별 바로가기">
+    <a class="jump-chip" href="#14" data-ep="14">🎙️ 음성 분리</a>
     <a class="jump-chip" href="#13" data-ep="13">🚗 주차 위치 v2</a>
     <a class="jump-chip" href="#12" data-ep="12">🔊 소리 터짐 방지</a>
     <a class="jump-chip" href="#11" data-ep="11">💳 카드 혜택 비서</a>
@@ -278,6 +279,24 @@ ol.steps .em{color:var(--accent);font-weight:700}
     <span>🧭</span>
     <span>유튜브 앱 안에서 열렸다면, 아래 버튼 이용 후 <b>오른쪽 아래 [나침반 아이콘]</b>을 눌러 사파리로 열어 주세요!</span>
   </div>
+
+  <section class="ep-card" id="card-14">
+    <div class="ep-head">
+      <span class="ep-badge">🎙️ 음성 분리</span>
+    </div>
+    <h2 class="ep-title">아이폰 통화 주변 소리 싹 제거 (음성 분리)</h2>
+    <p class="ep-desc">카페·길가 소음은 걸러 주고 내 목소리만 또렷하게 들리게 하는 iOS 기본 기능</p>
+    <a class="btn btn-yt yt-short-btn" href="https://youtube.com/shorts/0_BDBbTJYE8" target="_blank" rel="noopener" data-ep="13" data-name="음성 분리">
+      <svg class="yt-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f87171" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.6 15.55V8.45L15.85 12 9.6 15.55Z"/></svg>
+      <span>유튜브 쇼츠 다시보기</span>
+    </a>
+    <div class="guide-box" aria-label="음성 분리 설정 방법">
+      <p class="g-row"><b>• 1단계</b>: 통화 중 오른쪽 위 쓸어내려 <b>제어 센터</b> 열기</p>
+      <p class="g-row"><b>• 2단계</b>: 맨 위 <b>[전화 제어기]</b> 탭</p>
+      <p class="g-row"><b>• 3단계</b>: <b>[표준]</b> → <b>[음성 분리]</b> 체크</p>
+      <p class="g-row"><span class="g-note">• 참고: 한 번만 켜 두면 다음 통화에도 그대로 유지돼요!</span></p>
+    </div>
+  </section>
 
   <section class="ep-card" id="card-13">
     <div class="ep-head">
@@ -1081,8 +1100,8 @@ ol.steps .em{color:var(--accent);font-weight:700}
     });
   });
 
-  var hashMatch = (location.hash || '').match(/^#(?:card-)?(13|10|11|12|[13-8])$/);
-  var queryMatch = (location.search || '').match(/[?&]ep=(13|10|11|12|[13-8])\b/);
+  var hashMatch = (location.hash || '').match(/^#(?:card-)?(13|10|11|12|14|[13-8])$/);
+  var queryMatch = (location.search || '').match(/[?&]ep=(13|10|11|12|14|[13-8])\b/);
   var targetEp = hashMatch ? hashMatch[1] : (queryMatch ? queryMatch[1] : null);
   if (targetEp) {
     var card = document.getElementById('card-' + targetEp);
